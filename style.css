@@ -214,14 +214,25 @@ a {
 	border: 1px solid var(--card-stroke);
 	border-radius: var(--radius);
 	aspect-ratio: var(--project-ratio, 1 / 1);
+	background: linear-gradient(180deg, rgba(10, 25, 28, 0.05) 20%, rgba(10, 25, 28, 0.62) 100%);
 	overflow: hidden;
-	background-image: linear-gradient(180deg, rgba(10, 25, 28, 0.05) 20%, rgba(10, 25, 28, 0.62) 100%), var(--project-image, none);
-	background-position: var(--project-position, center);
-	background-size: var(--project-size, cover);
-	background-repeat: no-repeat;
 	display: flex;
 	align-items: flex-end;
 	animation: rise 500ms ease both;
+}
+
+.project-preview, .project-video {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.project-video {
+    display: none;
+    pointer-events: none;
 }
 
 .project-card-content {
@@ -229,7 +240,7 @@ a {
 	padding: 1rem;
 	padding-top: 150px;
 	width: 100%;
-	background: transparent;
+	background: linear-gradient(to bottom, rgba(10, 25, 28, 0.3) 0%, rgba(10, 25, 28, 0.85) 100%);
 	color: var(--text-color, #fff);
 	backdrop-filter: blur(3px);
 	-webkit-backdrop-filter: blur(3px);

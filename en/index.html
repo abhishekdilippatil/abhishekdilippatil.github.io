@@ -39,14 +39,17 @@
 
 			<h2 class="section-title">Featured Projects</h2>
 			<section class="projects-grid" aria-label="Project list">
-				<a href="spot.html" class="project-card" style="--project-flex: 0 1 480px; --project-ratio: 369 / 550; --project-image: url('../images/SPOT.jpg'); --project-position: bottom center;">
+				<a href="spot.html" class="project-card" style="--project-flex: 0 1 480px; --project-ratio: 369 / 550; --img-position: bottom center;">
+					<img class="project-preview" src="../images/SPOT.jpg" data-animation="../images/SPOT.gif" alt="SPOT project preview">
 					<div class="project-card-content">
 						<h3>Autonomous Navigation System for Boston Dynamics SPOT</h3>
 						<p>Development of a Python-based control system for Boston Dynamics' dog-like walking robot SPOT, combining autonomous waypoint navigation with the ability for manual live intervention.</p>
 					</div>
 				</a>
 
-				<article class="project-card" style="--project-flex: 0 1 1270px; --project-ratio: 16 / 9;  --project-image: url('../images/visqua.svg');">
+				<article class="project-card" style="--project-flex: 0 1 1270px; --project-ratio: 16 / 9;">
+					<img class="project-preview" src="../images/visqua.svg" data-animation="../videos/visqua.mp4" alt="visqua preview">
+					<video class="project-video" muted loop playsinline preload="none"></video>
 					<div class="project-card-content">
 						<h3>Visual Questionnaire Analytics</h3>
 						<p>An interactive D3.js dashboard for exploring cybersecurity information preferences through coordinated charts and demographic filters.</p>
@@ -63,5 +66,6 @@
 				<p>Want to collaborate? Reach out at <a href="mailto:abhishekdilippatil2@gmail.com">abhishekdilippatil2@gmail.com</a>.</p>
 			</section>
 		</div>
+		<script src="../js/preview.js"></script>
 	</body>
 </html>
