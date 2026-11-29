@@ -228,6 +228,7 @@ a {
     object-fit: cover;
     user-select: none;
     -webkit-user-drag: none;
+	z-index: 0;
 }
 
 .project-video {
@@ -254,6 +255,7 @@ a {
 		transparent 0%,
 		black 150px
   	);
+	z-index: 1;
 }
 
 .project-card p {
@@ -270,6 +272,7 @@ a {
 
 .project-links {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 0.6rem;
 }
 
@@ -458,6 +461,10 @@ a {
 	.language-grid {
 		grid-template-columns: 1fr;
 	}
+
+	.project-card {
+        min-height: 300px;
+    }
 
 }
 
