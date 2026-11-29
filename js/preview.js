@@ -56,7 +56,6 @@ projectCards.forEach(card => {
     // Start the GIF or MP4 preview
     function playAnimation() {
 
-        // Stop the previously selected card
         if (activeCard && activeCard !== card) {
             activeCard.stopPreview();
         }
@@ -66,12 +65,14 @@ projectCards.forEach(card => {
 
         if (isVideo && video) {
 
-            img.style.display = "none";
+            // Keep JPG visible while video loads
+            img.style.display = "block";
+            img.src = staticImage;
+            img.style.objectPosition = jpgPosition;
 
             video.style.display = "block";
             video.style.objectPosition = mp4Position;
 
-            // Load the video only when necessary
             if (!video.src || !video.src.endsWith(animation)) {
                 video.src = animation;
                 video.load();
@@ -81,7 +82,6 @@ projectCards.forEach(card => {
 
             video.play().catch(error => {
                 console.error("Video playback failed:", error);
-
                 stopAnimation();
             });
 
@@ -91,6 +91,17 @@ projectCards.forEach(card => {
             img.src = animation;
             img.style.objectPosition = gifPosition;
         }
+    }
+
+    if (video) {
+        video.addEventListener("playing", () => {
+
+            if (isActive) {
+                img.style.display = "none";
+                video.style.display = "block";
+            }
+
+        });
     }
 
     // Expose stop function for other cards
