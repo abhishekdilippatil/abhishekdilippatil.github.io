@@ -1,89 +1,98 @@
-# Copyright Notice
+# Copyright and Intellectual Property
 
-Copyright © 2026 Abhishek Patil. All rights reserved.
+Copyright © 2026 Abhishek Patil and the respective rights holders.
 
-## Purpose of Publication
+## 1. Purpose and Philosophy
 
-This repository and its associated website are published exclusively for portfolio presentation, project demonstration, educational purposes, and professional evaluation.
+This repository is intended to encourage openness, knowledge sharing, collaboration, and the responsible reuse of creative and technical work.
 
-Making this content publicly accessible does not constitute a general grant of permission to reuse, reproduce, distribute, modify, or commercially exploit the original materials.
+I believe that sharing knowledge and making work accessible can contribute to learning, innovation, and the wider community.
 
-Individual projects or materials may be subject to separate ownership arrangements, licences, agreements, or usage terms.
+The purpose of this repository is not to restrict the use of original work unnecessarily, but to make it possible for others to learn from, build upon, adapt, and improve it while respecting the contributions and rights of everyone involved.
 
-## Scope of Notice
+## 2. Copyright Ownership
 
-This copyright notice applies to the contents of this repository, its associated portfolio website, and materials published or distributed through these platforms, except where separate ownership, licensing terms, agreements, or applicable legal requirements apply.
+Copyright and intellectual property rights remain with their respective authors, creators, contributors, institutions, organisations, and other legitimate rights holders.
 
-Individual projects, contributions, and third-party materials may be subject to additional terms and conditions.
+My original contributions are attributed to me unless otherwise indicated.
 
-## Intellectual Property Rights
+Projects presented in this repository may have been developed collaboratively or as part of academic, institutional, organisational, or professional activities.
 
-Unless otherwise indicated, all original source code, designs, graphics, documentation, written content, project demonstrations, and other materials are the intellectual property of their respective owners, including Abhishek Patil and any other individuals, organisations, institutions, collaborators, or stakeholders who have contributed to or hold rights in the respective materials.
+Publishing these projects does not imply that I independently own every component, contribution, or associated intellectual property right.
 
-Nothing in this notice is intended to claim ownership of materials belonging to third parties or other rights holders.
+## 3. Permissions and Licensing
 
-## Restrictions
+To encourage reuse and collaboration, this repository applies open licences to eligible original materials.
 
-Without prior written permission from the relevant copyright or intellectual property rights holder, where such permission is required, you may not:
+Unless otherwise indicated:
 
-- Reproduce or republish substantial portions of the original work.
-- Incorporate the original work into another project or product.
-- Redistribute modified or unmodified copies of the original materials.
-- Present another person's original work as your own.
-- Use protected materials for commercial purposes without the necessary authorisation.
+- **Software and source code:** Licensed under the Apache License, Version 2.0.
+- **Creative and non-software materials:** Licensed under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0).
 
-These restrictions apply only to materials for which the relevant rights holder has the authority to grant or withhold permission. They do not override permissions granted under separate licences or uses permitted by applicable law.
+These licences permit reuse, modification, redistribution, and other activities within the scope of their respective terms.
 
-## No Transfer of Rights
+Please consult the corresponding licence files for the complete conditions:
 
-Public availability of this repository or its associated website does not transfer, assign, or otherwise grant ownership of any intellectual property rights to visitors or users.
+- `LICENSE`
+- `LICENSE-CONTENT.md`
 
-No additional rights or permissions should be inferred merely from the ability to access, view, download, or interact with the published materials.
+## 4. Recognition and Attribution
 
-This section does not restrict rights or uses expressly permitted under applicable law or separate licensing agreements.
+Open access should go hand in hand with recognition of the people whose work makes it possible.
 
-## Reservation of Rights
+When using, adapting, or redistributing materials from this repository, I encourage users to:
 
-All rights not expressly granted or permitted under applicable law or separate agreements are reserved by the respective copyright and intellectual property rights holders.
+- Acknowledge the original author and identified contributors.
+- Preserve existing copyright and attribution notices.
+- Refer to the original project or repository where reasonably practicable.
+- Identify modifications or adaptations where required by the applicable licence.
+- Recognise the contributions of collaborators, institutions, organisations, and other stakeholders where applicable.
 
-## Contributors and Stakeholders
+Attribution should accurately reflect each person's contribution and must not imply endorsement or affiliation without permission.
 
-Each contributor, collaborator, institution, organisation, or other stakeholder retains the intellectual property rights they hold in their respective contributions, subject to applicable agreements, licences, employment arrangements, and institutional policies.
+## 5. Collaborative and Third-Party Contributions
 
-Nothing in this notice is intended to override existing agreements, institutional policies, employment arrangements, or other applicable intellectual property rights.
+Some materials may originate from collaborators, academic supervisors, research groups, universities, companies, organisations, open-source projects, or other third parties.
 
-## Trademarks and Branding
+Their contributions and intellectual property remain subject to their respective rights, agreements, and licensing conditions.
 
-All company names, product names, logos, trademarks, and other identifying marks mentioned or displayed on this website remain the property of their respective owners.
+The licences provided in this repository do not automatically extend to materials that I do not own or have permission to license.
 
-Their appearance is for identification, attribution, or demonstration purposes only and does not imply endorsement, sponsorship, partnership, or affiliation unless explicitly stated.
+Users are responsible for checking the applicable permissions and licence conditions before reusing such materials.
 
-## Disclaimer
+## 6. Trademarks and Branding
 
-The materials presented in this repository and associated website are provided for informational, educational, and portfolio demonstration purposes.
+Company names, institutional names, product names, logos, trademarks, and other identifying marks remain the property of their respective owners.
 
-No guarantee is made regarding their accuracy, completeness, reliability, or suitability for any particular purpose.
+Their appearance in this repository is intended for identification, attribution, documentation, or demonstration purposes.
 
-To the extent permitted by applicable law, the respective rights holders disclaim liability arising from the use of these materials.
+No trademark or branding rights are granted through the licences accompanying this repository.
 
-## Third-Party Materials
+## 7. Contributions and Community Participation
 
-Third-party libraries, frameworks, fonts, images, software components, documentation, and other assets remain subject to their respective licences, copyright terms, and usage conditions.
+Suggestions, improvements, adaptations, and contributions are welcome, provided they respect the applicable licences and the rights of existing contributors.
 
-Where third-party materials are included, their respective licence terms and permissions take precedence over this notice with respect to those materials.
+Anyone building upon the work presented here is encouraged to acknowledge its origins and recognise the people and organisations involved.
 
-Users are responsible for complying with the applicable terms and conditions governing third-party materials.
+Openness should promote collaboration while maintaining transparency about authorship and ownership.
 
-## Permissions and Enquiries
+## 8. Disclaimer
 
-For permission to use original materials for which Abhishek Patil holds the relevant rights, please contact:
+The materials in this repository are provided under their respective licences and are made available for learning, research, development, and other permitted purposes.
 
-abhishekdilippatil2@gmail.com
+Unless expressly stated otherwise, the materials are provided without warranties or guarantees.
 
-For materials belonging to other contributors, collaborators, institutions, organisations, or third-party rights holders, permission must be obtained from the respective rights holder.
+Nothing in this notice should be interpreted as transferring ownership of intellectual property or granting permissions beyond those provided by the applicable licences.
 
-Unauthorised use may constitute copyright infringement and may result in appropriate legal action under applicable law.
+## 9. Contact
 
-## Last Updated
+For questions concerning copyright, licensing, attribution, or permissions relating to my original contributions, please contact:
 
-29 November 2026
+**Abhishek Patil**  
+Email: abhishekdilippatil2@gmail.com
+
+For materials belonging to other contributors or third parties, please contact their respective rights holders.
+
+---
+
+*This notice is intended to clarify the copyright and attribution philosophy of this repository. The applicable licence files govern the actual permissions and legal conditions for reuse.*
