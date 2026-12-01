@@ -18,7 +18,7 @@
 						<span class="language-flag" aria-hidden="true">🇬🇧</span>
 						<span class="language-code">EN</span>
 					</a>
-					<a class="pill language-button active" href="spot.html" lang="de" aria-label="Deutsch">
+					<a class="pill language-button active" href="spot.html" lang="de" aria-label="Deutsch" aria-current="page">
 						<span class="language-flag" aria-hidden="true">🇩🇪</span>
 						<span class="language-code">DEU</span>
 					</a>
@@ -31,30 +31,61 @@
 			</section>
 
 			<section class="detail-section">
+				<h2>Projektübersicht</h2>
+				<p class="detail-description">Ziel des Projekts war es, eine Steuerungsschicht für die Navigation auf einer Baustelle mit Hilfe von Fiducial-Tags zu entwerfen. Jeder Tag wird eindeutig erkannt und mit einer eigenen Funktion verknüpft, sodass SPOT je nach erkannter Markierung unterschiedlich reagieren kann.</p>
+				<p class="detail-description">Für enge Bereiche, in denen das autonome System aufgrund der Parameter zur Hinderniserkennung oder blinder Flecken im Sichtfeld des Roboters stecken bleiben kann, steht eine manuelle Navigation bereit. Manuelle Eingaben haben immer Vorrang vor dem autonomen Verhalten. Ein Live-Kamerabild erlaubt es der Bedienperson zusätzlich, die Situation aus Sicht von SPOT einzuschätzen und fundierte Entscheidungen zu treffen.</p>
+				<ul class="detail-list">
+					<li><strong>Kombinierte Steuerung:</strong> autonomes Tag-Following und manuelle Fernsteuerung ohne Konflikte, RPC-Timeouts oder verzögerte Antworten integrieren – bei klarer Oberfläche und geringem Rechenaufwand.</li>
+					<li><strong>Hauptsteuerungsklasse:</strong> E-Stop, Motorstrom und die sichere Verbindung zu SPOT verwalten sowie wichtige Zustände wie Betriebsmodus, Akkustand, Motorstrom und Verbindungsstatus anzeigen.</li>
+					<li><strong>Fiducial-Verhalten:</strong> alle Tags im Erkennungsbereich mit den Karameras von SPOT erkennen, die von der Bedienperson gewählte Markierung verfolgen und einem Master-Tag höchste Priorität geben.</li>
+					<li><strong>Video und Übersteuerung:</strong> verfügbare Kamerabilder mit geringer Verzögerung übertragen und sicherstellen, dass manuelle Befehle stets Vorrang vor taggesteuerten Aktionen haben.</li>
+				</ul>
+			</section>
+
+			<section class="detail-section">
 				<h2>Systemarchitektur</h2>
-				<p class="detail-description">Ein modulares Python-Steuerungssystem für den Roboter SPOT von Boston Dynamics. SPOT kann selbstständig zwischen markierten Punkten navigieren, während die Bedienperson das Live-Kamerabild beobachtet und jederzeit die Kontrolle übernehmen kann. Eine zentrale Steuerung verwaltet Kommunikation, Bewegung, Energieversorgung und Sicherheit.</p>
+				<p class="image-hint">Klicken Sie auf eine Abbildung, um sie zu vergrößern.</p>
 				<figure class="architecture-diagram">
-					  <img src="../images/SPOT_architecture.png" alt="SPOT-Systemarchitekturdiagramm">
-					<figcaption>Systemarchitektur</figcaption>
+					<img src="../images/SPOT_architecture.png" alt="Architekturdiagramm des SPOT-Steuerprogramms auf hoher Ebene">
+					<figcaption>
+						<span class="caption-title">Systemarchitektur auf hoher Ebene</span>
+						<p>Das Projekt folgt einer modularen Client-Roboter-Architektur. Ein schlanker Starter, <code>run_cmd.py</code>, ruft die Einzelinstanz-Steuerung <code>spot_control_manager.py</code> in einer Konsole auf. Die Steuerung initialisiert die Spot-SDK-Sitzungen mit Authentifizierung und Zeitsynchronisation, hält die Sicherheitsressourcen (Lease, E-Stop und Stromversorgung) bereit und stellt eine curses-basierte Oberfläche für Fernsteuerung und Statusanzeige zur Verfügung.</p>
+						<p>Das autonome Verhalten ist in <code>fiducial_follow.py</code> gekapselt. Es erkennt AprilTag-Marker über den World-Object-Service von Spot, wählt ein Ziel (Master-Tag oder von der Bedienperson gewählte ID), berechnet ein versetztes Ziel und eine Ausrichtung und sendet einen SE2-Trajektoriebefehl. Ein separater Betrachter überträgt die Kamerabilder asynchron für die Situationswahrnehmung.</p>
+						<p>Steuerung und Verhaltensmodul nutzen eigene SDK-Clients (RobotCommand, RobotState, Image, WorldObject, Lease, E-Stop und Power), um über gRPC mit dem Roboter zu kommunizieren. Telemetrie, Protokolle und Video fließen zurück zur Bedienoberfläche, während jede Bewegung durch Lease und E-Stop freigegeben werden muss. Dadurch bleiben Steuerungszuständigkeit und sofortiges Stoppen eindeutig.</p>
+					</figcaption>
 				</figure>
-				<div class="implementation-gallery" aria-label="Phasen der Systemimplementierung">
+				<section class="implementation-gallery" aria-label="Implementierungsmodule aus dem Projektbericht">
 					<figure>
-						<img src="../images/run_cmd.png" alt="run_cmd.py Launcher">
-						<figcaption>Launcher: run_cmd.py</figcaption>
+						<img src="../images/run_cmd.png" alt="Funktionsablauf des Starters run_cmd.py">
+						<figcaption><span class="caption-title">Starter — <code>run_cmd.py</code></span>Ein minimales Skript, das sein eigenes Verzeichnis ermittelt, ein neues Terminal öffnet und die Hauptsteuerung mit den nötigen Argumenten startet. So bleibt der Start konsistent und die Protokollausgabe leicht einsehbar.</figcaption>
 					</figure>
 					<figure>
-						<img src="../images/spot_control_manager.png" alt="spot_control_manager.py Steuerung">
-						<figcaption>Hauptsteuerung: spot_control_manager.py</figcaption>
+						<img src="../images/spot_control_manager.png" alt="Funktionsablauf der Steuerung spot_control_manager.py">
+						<figcaption><span class="caption-title">Hauptsteuerung — <code>spot_control_manager.py</code></span>Baut die SDK-Verbindungen auf, verwaltet Zeitsynchronisation, Lease, E-Stop und Stromversorgung und zeigt die curses-Oberfläche. Die zyklische Schleife liest Tasteneingaben, zeigt den Robotenzustand und löst Aufstehen, Setzen, Stoppen, Bewegung, Kameraansicht und Fiducial-Following aus. Beim Beenden wird die Lease zurückgegeben und Hilfs-Threads werden gestoppt.</figcaption>
 					</figure>
 					<figure>
-						<img src="../images/fiducial_follow.png" alt="Fiducial-Follow-Verhalten">
-						<figcaption>Autonomes Verhalten: Fiducial Follow</figcaption>
+						<img src="../images/fiducial_follow.png" alt="Funktionsablauf des Verhaltensmoduls fiducial_follow.py">
+						<figcaption><span class="caption-title">Fiducial-Verhalten — <code>fiducial_follow.py</code></span>Erkennt AprilTag-Marker über den World-Object-Service, wählt den Master-Tag oder eine von der Bedienperson gewählte ID, berechnet Zielposition und versetzte Ausrichtung und sendet SE2-Trajektoriebefehle. Geschwindigkeitsbegrenzung und Hindernisvermeidung können aktiviert werden.</figcaption>
 					</figure>
 					<figure>
-						<img src="../images/DisplayImageAsync.png" alt="DisplayImageAsync Kamerabetrachter">
-						<figcaption>Live-Ansicht: DisplayImageAsync</figcaption>
+						<img src="../images/DisplayImageAsync.png" alt="Funktionsablauf der asynchronen Bildübertragung">
+						<figcaption><span class="caption-title">Live-Ansicht — <code>DisplayImageAsync</code></span>Überträgt ausgewählte Kamerabilder asynchron zur Bedienoberfläche. Die Live-Ansicht unterstützt die Situationswahrnehmung, hilft zu prüfen, ob ein Tag sichtbar ist, und bleibt auch während der Bewegung verfügbar.</figcaption>
 					</figure>
-				</div>
+				</section>
+			</section>
+
+			<section class="detail-section">
+				<h2>Python-Programm</h2>
+				<p class="detail-description">Das Programm liegt im Repository unter <code>spot-sdk/python/self-programs/fiducial_wasd</code> auf dem Branch <code>v0</code>. Die Zuordnung von Tag zu Aktion ist tabellengesteuert, sodass Verhalten ohne Änderung der Steuerungslogik hinzugefügt, entfernt oder angepasst werden kann. Bestimmte IDs lösen spezielle Aktionen aus: Der Master-Tag erzwingt ein Standard-Following mit sicherem Annäherungsabstand und Ausrichtung, andere IDs können die Geschwindigkeit umschalten, einen Inspektionsstopp starten oder ein digitales Signal aktivieren.</p>
+				<h3>Bedienung</h3>
+				<p class="detail-description">Die Terminaloberfläche gibt der Bedienperson direkten Zugriff auf die wichtigsten Funktionen:</p>
+				<ul class="detail-list">
+					<li><strong>TAB</strong> beendet das Programm; <strong>ESC</strong> stoppt den Roboter sofort; <strong>LEERTASTE</strong> schaltet den E-Stop um.</li>
+					<li><strong>p</strong> schaltet den Motorstrom um; <strong>f</strong> lässt SPOT aufstehen; <strong>v</strong> setzt ihn; <strong>r</strong> richtet ihn wieder auf; <strong>b</strong> bringt ihn in die Batteriewechsel-Pose.</li>
+					<li><strong>W/A/S/D</strong> bewegen in vier Richtungen; <strong>Q/E</strong> drehen; <strong>i</strong> schaltet die Kameraansicht um.</li>
+					<li><strong>o</strong> schaltet das Fiducial-Following um; <strong>m/n</strong> wechseln durch Tag-IDs; <strong>x</strong> schaltet das Folgen der gewählten ID um; <strong>l</strong> gibt die Lease zurück oder nimmt sie an; <strong>T</strong> synchronisiert die Zeit erneut.</li>
+				</ul>
+				<p class="detail-description">Alle taggesteuerten Aktionen sind durch Sicherheitsverriegelungen und Timeouts abgesichert. Sie können die manuelle Übersteuerung niemals unterdrücken, sodass die Bedienperson immer die finale Kontrolle behält.</p>
 			</section>
 
 			<section class="detail-section">
@@ -64,12 +95,15 @@
 						<svg class="resource-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6z" /><path fill="var(--surface)" d="M15 2v6h6" /><text x="8" y="18" fill="var(--surface)" font-size="5" font-weight="700">PDF</text></svg>
 						<span>Projektbericht</span>
 					</a>
-					<a class="resource-link resource-icon-link github-link" href="https://github.com/abhishekdilippatil/spot-sdk/tree/v0/python/self-programs" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+					<a class="resource-link resource-icon-link github-link" href="https://github.com/abhishekdilippatil/spot-sdk/tree/v0/python/self-programs/fiducial_wasd" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
 						<svg class="resource-icon github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3" /></svg>
 						<span>GitHub</span>
 					</a>
 				</div>
 			</section>
 		</main>
+		<footer class="site-footer" data-site-footer></footer>
+		<script src="../js/site-footer.js"></script>
+		<script src="../js/spot-images.js" defer></script>
 	</body>
 </html>

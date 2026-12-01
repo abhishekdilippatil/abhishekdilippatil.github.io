@@ -1,154 +1,133 @@
-// Track the currently active project card
+// Shared preview state: only one project card animates at a time.
 let activeCard = null;
+let activeStop = null;
 
 const projectCards = document.querySelectorAll(".project-card");
 
-projectCards.forEach(card => {
-    const img = card.querySelector(".project-preview");
-    const video = card.querySelector(".project-video");
+projectCards.forEach((card) => {
+	const img = card.querySelector(".project-preview");
+	const video = card.querySelector(".project-video");
 
-    if (!img) return;
+	if (!img) return;
 
-    const staticImage = img.getAttribute("src");
-    const animation = img.dataset.animation;
+	const staticImage = img.getAttribute("src");
+	const animation = img.dataset.animation;
+	const isVideo = animation && /\.mp4(?:$|\?)/i.test(animation);
+	const isGif = animation && /\.gif(?:$|\?)/i.test(animation);
+	const imagePosition =
+		getComputedStyle(card).getPropertyValue("--img-position").trim() || "center";
 
-    const isVideo = animation && /\.mp4(?:$|\?)/i.test(animation);
-    const isGif = animation && /\.gif(?:$|\?)/i.test(animation);
+	// Apply the still image's framing immediately, before any hover preview.
+	img.style.objectPosition = imagePosition;
 
-    const styles = getComputedStyle(card);
+	let isActive = false;
 
-    const jpgPosition =
-        styles.getPropertyValue("--img-position").trim() || "center";
+	// Preload GIF previews
+	if (isGif) {
+		const preload = new Image();
+		preload.src = animation;
+	}
 
-    const gifPosition =
-        styles.getPropertyValue("--gif-position").trim() || "center";
+	// Restore the static image and stop any active media.
+	function stopAnimation() {
+		isActive = false;
 
-    const mp4Position =
-        styles.getPropertyValue("--mp4-position").trim() || "center";
+		if (video) {
+			video.pause();
+			video.currentTime = 0;
+			video.style.display = "none";
+		}
 
-    let isActive = false;
+		img.style.display = "block";
+		img.src = staticImage;
+		img.style.objectPosition = imagePosition;
 
-    // Preload GIF previews
-    if (isGif) {
-        const preload = new Image();
-        preload.src = animation;
-    }
+		if (activeCard === card) {
+			activeCard = null;
+			activeStop = null;
+		}
+	}
 
-    // Restore the static JPG/image
-    function stopAnimation() {
-        isActive = false;
+	// Start the GIF or MP4 preview.
+	function playAnimation() {
+		if (activeStop && activeCard !== card) {
+			activeStop();
+		}
 
-        if (video) {
-            video.pause();
-            video.currentTime = 0;
-            video.style.display = "none";
-        }
+		activeCard = card;
+		activeStop = stopAnimation;
+		isActive = true;
 
-        img.style.display = "block";
-        img.src = staticImage;
-        img.style.objectPosition = jpgPosition;
+		if (isVideo && video) {
+			// Keep the still image visible while the video loads.
+			img.style.display = "block";
+			img.src = staticImage;
+			img.style.objectPosition = imagePosition;
 
-        if (activeCard === card) {
-            activeCard = null;
-        }
-    }
+			video.style.display = "block";
 
-    // Start the GIF or MP4 preview
-    function playAnimation() {
+			if (video.getAttribute("src") !== animation) {
+				video.src = animation;
+				video.load();
+			}
 
-        if (activeCard && activeCard !== card) {
-            activeCard.stopPreview();
-        }
+			video.currentTime = 0;
 
-        activeCard = card;
-        isActive = true;
+			video.play().catch((error) => {
+				// Pausing during load aborts play(); that is not a real failure.
+				if (error.name === "AbortError") return;
 
-        if (isVideo && video) {
+				console.error("Video playback failed:", error);
+				stopAnimation();
+			});
+		} else if (isGif) {
+			img.style.display = "block";
+			img.src = animation;
+			// GIFs keep the default centre framing.
+			img.style.objectPosition = "";
+		}
+	}
 
-            // Keep JPG visible while video loads
-            img.style.display = "block";
-            img.src = staticImage;
-            img.style.objectPosition = jpgPosition;
+	if (video) {
+		video.addEventListener("playing", () => {
+			if (isActive) {
+				img.style.display = "none";
+				video.style.display = "block";
+			}
+		});
+	}
 
-            video.style.display = "block";
-            video.style.objectPosition = mp4Position;
+	// Desktop hover
+	card.addEventListener("mouseenter", () => {
+		if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+			playAnimation();
+		}
+	});
 
-            if (!video.src || !video.src.endsWith(animation)) {
-                video.src = animation;
-                video.load();
-            }
+	card.addEventListener("mouseleave", () => {
+		if (activeCard === card) {
+			stopAnimation();
+		}
+	});
 
-            video.currentTime = 0;
+	// Touch interaction: start preview immediately
+	card.addEventListener("pointerdown", (event) => {
+		if (event.pointerType === "mouse") return;
 
-            video.play().catch(error => {
-                console.error("Video playback failed:", error);
-                stopAnimation();
-            });
+		playAnimation();
+	});
 
-        } else if (isGif) {
+	// Stop preview when the card leaves the viewport.
+	const observer = new IntersectionObserver(
+		(entries) => {
+			entries.forEach((entry) => {
+				if (!entry.isIntersecting && activeCard === card) {
+					stopAnimation();
+				}
+			});
+		},
+		{ threshold: 0 },
+	);
 
-            img.style.display = "block";
-            img.src = animation;
-            img.style.objectPosition = gifPosition;
-        }
-    }
-
-    if (video) {
-        video.addEventListener("playing", () => {
-
-            if (isActive) {
-                img.style.display = "none";
-                video.style.display = "block";
-            }
-
-        });
-    }
-
-    // Expose stop function for other cards
-    card.stopPreview = stopAnimation;
-
-    // Desktop hover
-    card.addEventListener("mouseenter", event => {
-
-        if (
-            event.pointerType === "mouse" ||
-            window.matchMedia("(hover: hover) and (pointer: fine)").matches
-        ) {
-            playAnimation();
-        }
-    });
-
-    card.addEventListener("mouseleave", () => {
-
-        if (activeCard === card) {
-            stopAnimation();
-        }
-    });
-
-    // Touch interaction: start preview immediately
-    card.addEventListener("pointerdown", event => {
-
-        if (event.pointerType === "mouse") return;
-
-        playAnimation();
-    });
-
-    // Stop preview when the card leaves the viewport
-    const observer = new IntersectionObserver(entries => {
-
-        entries.forEach(entry => {
-
-            if (
-                !entry.isIntersecting &&
-                activeCard === card
-            ) {
-                stopAnimation();
-            }
-        });
-
-    }, {
-        threshold: 0
-    });
-
-    observer.observe(card);
+	observer.observe(card);
 });
