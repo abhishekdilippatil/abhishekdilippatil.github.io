@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Visual Questionnaire Analytics | Abhishek Patil</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="../style.css">
+	</head>
+	<body>
+		<main class="detail-page">
+			<header class="topbar">
+				<a href="index.html" class="pill">Back to projects</a>
+				<nav class="language-switch" aria-label="Language switcher">
+					<a class="pill language-button active" href="visqua.html" lang="en" aria-label="English" aria-current="page">
+						<span class="language-flag" aria-hidden="true">🇬🇧</span>
+						<span class="language-code">EN</span>
+					</a>
+					<a class="pill language-button" href="../de/visqua.html" lang="de" aria-label="Deutsch">
+						<span class="language-flag" aria-hidden="true">🇩🇪</span>
+						<span class="language-code">DEU</span>
+					</a>
+				</nav>
+			</header>
+
+			<section class="detail-hero">
+				<p class="eyebrow">Featured project</p>
+				<h1>Visual Questionnaire Analytics</h1>
+				<p class="detail-lede">An interactive D3.js dashboard that makes a 2,252-person survey on cybersecurity information behaviour explorable through four coordinated chart views.</p>
+				<div class="detail-actions">
+					<a class="action-button" href="https://abhishekdilippatil.github.io/visqua/src/index.html" target="_blank" rel="noopener noreferrer">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7"></path><path d="M21 3 10 14"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>
+						<span>Open interactive dashboard</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="detail-section">
+				<h2>Introduction</h2>
+				<p class="detail-description">VisQuA is a team project from the winter semester 2025/26 at the Faculty of Media, Bauhaus-Universität Weimar, in the Virtual Reality and Visualization programme. It explores how people in Sweden receive cybersecurity information, how they rate those experiences, which channels they would prefer, and how much time they are willing to invest.</p>
+				<p class="detail-description">The goal was not to publish another static survey report. Instead, the dashboard turns the statistics into an explorable interface: four linked visualisations share one filter state, so a selection in one chart immediately narrows every other chart. This makes it possible to move from the overall picture to a specific demographic group and back, while keeping the data story visible.</p>
+				<ul class="fact-grid" aria-label="Project at a glance">
+					<li><span class="fact-value">2,252</span><span class="fact-label">survey respondents</span></li>
+					<li><span class="fact-value">5</span><span class="fact-label">survey questions used</span></li>
+					<li><span class="fact-value">4</span><span class="fact-label">coordinated chart views</span></li>
+					<li><span class="fact-value">4</span><span class="fact-label">demographic filters</span></li>
+				</ul>
+				<h3>Project team</h3>
+				<p class="detail-description">Daniel Cristianindra Radianto, Theresa Johanna Genßler, Ramakrishnareddy Parvatareddy and Abhishek Dilip Patil.</p>
+				<p class="detail-description">Supervised by M.F.A. M.Sc. Irene López García and M.Sc. Dora Kiesel, with Prof. Dr. rer. nat. Bernd Fröhlich as professor.</p>
+			</section>
+
+			<div class="detail-grid">
+			<section class="detail-section research-section">
+				<h2>Research questions</h2>
+				<p class="detail-description">The dashboard was designed around two questions:</p>
+				<ul class="question-list">
+					<li><strong>Research question 1</strong>To what extent do participants' preferences for receiving cybersecurity information align with their prior experiences, and how do these preferences vary by format combinations and time investment across demographic groups?</li>
+					<li><strong>Research question 2</strong>Does prior experience with cybersecurity media influence what people prefer now, and does this, in turn, affect how much time they are willing to invest in learning about cybersecurity?</li>
+				</ul>
+				<p class="detail-description">The five survey questions below were selected because together they connect prior exposure, subjective experience, future preference and willingness to invest time.</p>
+			</section>
+
+			<section class="detail-section dataset-section">
+				<h2>Dataset</h2>
+				<p class="detail-description">The visualisation uses an existing survey on cybersecurity education and awareness conducted in Sweden at Jönköping University by Kävrestad, Fallatah et al. (2023). The dataset contains 2,252 respondents and mixes multiple-choice, Likert-scale, ranking and free-text questions.</p>
+				<div class="table-wrap">
+					<table class="data-table" aria-label="Dataset overview">
+						<thead>
+							<tr><th scope="col">Property</th><th scope="col">Details</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>Source</td><td>Survey on cybersecurity education and awareness</td></tr>
+							<tr><td>Institution</td><td>Jönköping University, Sweden</td></tr>
+							<tr><td>Reference</td><td>Kävrestad, Fallatah et al. (2023)</td></tr>
+							<tr><td>Respondents</td><td>2,252</td></tr>
+							<tr><td>Question types</td><td>Multiple choice, Likert scale, ranking, single choice, free text</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="detail-description">Only a subset of variables is used in the dashboard.</p>
+			</section>
+
+			<section class="detail-section survey-section">
+				<h2>Survey questions used</h2>
+				<p class="detail-description">Five questions were selected from the questionnaire to build the visual story.</p>
+				<div class="table-wrap">
+					<table class="data-table" aria-label="Survey questions used in the dashboard">
+						<thead>
+							<tr><th scope="col">ID</th><th scope="col">Question</th><th scope="col">Type</th><th scope="col">Used for</th></tr>
+						</thead>
+						<tbody>
+							<tr><td>Q1</td><td>In which of the following ways have you received cybersecurity information?</td><td>Multiple choice</td><td>Received channels (matrix x-axis, UpSet sets)</td></tr>
+							<tr><td>Q2</td><td>To what extent do you agree with seven statements about your previous experiences with cybersecurity information?</td><td>Likert scale (7 statements)</td><td>Emoji faces in the matrix</td></tr>
+							<tr><td>Q5</td><td>How would you prefer to receive information about cybersecurity?</td><td>Ranking (1–3)</td><td>Preferred channels (matrix y-axis, nested bars, trellis)</td></tr>
+							<tr><td>Q1x2</td><td>To what extent did you appreciate this way of receiving information about cybersecurity?</td><td>Likert scale</td><td>Appreciation levels in the nested bars</td></tr>
+							<tr><td>Q9</td><td>How much time are you willing to spend on cybersecurity information per week?</td><td>Single choice (1, 5, 15, 30, 60+ minutes or none)</td><td>Trellis panels</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="detail-description">Q5 includes options such as digital and physical lectures, e-mail, digital self-study, detailed or brief written information, games and simulations. Q2 contains seven agreement statements covering ease of participation, relevance, knowledge gain, interest, comprehensibility and behaviour change.</p>
+			</section>
+
+			<section class="detail-section dashboard-section">
+				<h2>The dashboard</h2>
+				<p class="detail-description">The application is a single-page D3.js v7 dashboard. Every view reads the same cleaned dataset and shares one central filter state, so the charts stay consistent with each other.</p>
+				<p class="image-hint">Click an image to enlarge it.</p>
+				<div class="dashboard-overview">
+					<figure class="dashboard-figure overview-figure">
+						<img src="../images/visqua-dashboard.png" alt="Complete VisQuA dashboard with matrix, appreciation bars, UpSet plot and trellis">
+						<figcaption><span class="caption-title">Dashboard overview</span>The received-versus-preferred matrix, appreciation bars, UpSet plot and trellis of lollipops share the same filtered dataset. Demographic filters and active filter chips sit in the header.</figcaption>
+					</figure>
+					<h3>Four coordinated views</h3>
+					<p class="detail-description">Each view answers a different part of the research questions, and all four redraw whenever a filter changes.</p>
+					<ul class="detail-list">
+						<li><strong>Matrix:</strong> received channels set against ranked preferences, with Q2 feedback encoded as faces.</li>
+						<li><strong>Nested bars:</strong> preferred media split by how much respondents appreciated the channel they received.</li>
+						<li><strong>UpSet plot:</strong> the most frequent channel combinations, switchable from Top 20 to all combinations.</li>
+						<li><strong>Trellis:</strong> preference ranks broken down by the time respondents spend each week.</li>
+					</ul>
+					<h3>How the emoji faces encode feedback</h3>
+					<p class="detail-description">The matrix maps the seven Q2 agreement statements to facial features. Each feature reflects the rounded average rating, so a more pronounced feature means respondents agreed more strongly:</p>
+					<ul class="detail-list">
+						<li><strong>Face tone:</strong> it was easy to participate in or absorb.</li>
+						<li><strong>Eye size:</strong> it was relevant to me.</li>
+						<li><strong>Mouth shape:</strong> it increased my knowledge about cybersecurity.</li>
+						<li><strong>Brow shape:</strong> it increased my interest in acting to improve my cybersecurity.</li>
+						<li><strong>Under-eye area:</strong> it was interesting.</li>
+						<li><strong>Chin:</strong> it was easy to understand.</li>
+						<li><strong>Pimples:</strong> it made me change my behaviour.</li>
+					</ul>
+				</div>
+				<section class="implementation-gallery" aria-label="Dashboard views">
+					<figure class="gallery-tall">
+						<img src="../images/visqua-matrix.png" alt="Received versus preferred channels matrix with emoji feedback">
+						<figcaption><span class="caption-title">Received × preferred matrix</span>Each cell is split into three vertical sections for preference ranks 1–3. The top bars show how often a channel was received, while emoji faces below the x-axis encode the seven agreement ratings from Q2. Clicking a cell section filters the rest of the dashboard.</figcaption>
+					</figure>
+					<figure>
+						<img src="../images/visqua-experience.png" alt="Nested bar charts linking preferred media with appreciation levels">
+						<figcaption><span class="caption-title">Nested appreciation bars</span>The lower bars count preferred media; the stacked bars above split appreciation into low (1–2), medium (3–4) and high (5–6). Hovering reveals percentages, and clicking a media bar filters the view.</figcaption>
+					</figure>
+					<figure>
+						<img src="../images/visqua-upset.png" alt="UpSet plot of the most frequent cybersecurity information channel combinations">
+						<figcaption><span class="caption-title">UpSet plot</span>Shows the most frequent combinations of channels respondents were exposed to. Radio buttons switch between Top 20, 40, 80, 100 and all combinations; clicking a column filters the dataset. The top 20 combinations alone cover about 55% of respondents who selected at least one channel.</figcaption>
+					</figure>
+					<figure class="gallery-tall">
+						<img src="../images/visqua-trellis.png" alt="Trellis of lollipop charts for preferences by weekly time investment">
+						<figcaption><span class="caption-title">Trellis of lollipops</span>Small multiples for each weekly time investment (1, 5, 15, 30 and 60+ minutes, plus respondents who chose none). Lollipop heads and stems are coloured by preference rank; clicking a rank mutes it, clicking a lollipop reorders all panels, and clicking a time label filters the charts.</figcaption>
+					</figure>
+				</section>
+			</section>
+
+			<section class="detail-section filters-section">
+				<h2>Filters and interaction</h2>
+				<div class="filter-layout">
+					<figure class="dashboard-figure filter-figure">
+						<img src="../images/visqua-filters.png" alt="Demographic filter panel with age, gender, victim status and profession">
+						<figcaption><span class="caption-title">Demographic filter panel</span>Age group, gender, victim status and profession can be combined with selections made directly in the charts.</figcaption>
+					</figure>
+					<p class="detail-description">The filter panel adds demographic context: age group (DEM2), gender, victim status (DEM8) and profession (DEM6_SE). Age is single-select; the other three are multi-select.</p>
+					<p class="detail-description">The selected cohort is applied to every chart at once, so the matrix, nested bars, UpSet plot and trellis always describe the same group of respondents.</p>
+					<ul class="detail-list">
+						<li><strong>Stacked filters:</strong> chart selections and demographic filters combine with AND logic, so the dataset shrinks to rows that satisfy every active condition.</li>
+						<li><strong>Filter chips:</strong> active filters appear below the page title and stay visible while the views change.</li>
+						<li><strong>Independent removal:</strong> each chart registers its filter under its own source key, so clearing one chart's selection leaves the others intact.</li>
+						<li><strong>Reset:</strong> the header button clears all filters, including chart selections; double-clicking the UpSet background also resets the dashboard.</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="detail-section architecture-section">
+				<h2>Architecture</h2>
+				<p class="detail-description">All chart modules communicate through a single <code>DataManager</code> singleton. A chart never edits another chart directly; it registers a filter and waits for the broadcast.</p>
+				<ol class="detail-steps">
+					<li>A chart calls <code>DM.setFilter(filter, source)</code>.</li>
+					<li><code>applyFilter()</code> combines the demographic filters with every stacked chart filter.</li>
+					<li><code>broadcast()</code> emits a <code>data_changed</code> CustomEvent.</li>
+					<li>Every chart redraws from the filtered rows, and the active filter chips update.</li>
+				</ol>
+				<div class="table-wrap">
+					<table class="data-table" aria-label="Dashboard modules">
+						<thead>
+							<tr><th scope="col">Module</th><th scope="col">Responsibility</th></tr>
+						</thead>
+						<tbody>
+							<tr><td><code>index.js</code></td><td>Application bootstrap, filter modal and filter-chip logic</td></tr>
+							<tr><td><code>DataManager.js</code></td><td>Central state and filter engine</td></tr>
+							<tr><td><code>Matrix.js</code></td><td>Received-versus-preferred matrix</td></tr>
+							<tr><td><code>Linechart.js</code></td><td>Nested appreciation bars for Q5 × Q1x2</td></tr>
+							<tr><td><code>Upset.js</code></td><td>UpSet plot of channel combinations</td></tr>
+							<tr><td><code>Trellis.js</code></td><td>Trellis of lollipops for Q5 × Q9</td></tr>
+							<tr><td><code>Filters.js</code></td><td>Demographic filter bar charts</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="detail-description">D3.js v7 is loaded as an ES module from jsDelivr, so the project needs no bundler. lite-server provides live reload during development. All state is held in memory for the session; no browser storage is used.</p>
+			</section>
+			</div>
+
+			<section class="detail-section resources-section">
+				<h2>Project resources</h2>
+				<div class="resource-list">
+					<a class="resource-link resource-icon-link github-link" href="https://github.com/abhishekdilippatil/visqua" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+						<svg class="resource-icon github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3"></path></svg>
+						<span>GitHub</span>
+					</a>
+				</div>
+			</section>
+		</main>
+		<footer class="site-footer" data-site-footer></footer>
+		<script src="../js/site-footer.js"></script>
+		<script src="../js/spot-images.js" defer></script>
+	</body>
+</html>

@@ -3,7 +3,9 @@
 
 	document.addEventListener("DOMContentLoaded", () => {
 		const images = Array.from(
-			document.querySelectorAll(".architecture-diagram img, .implementation-gallery img"),
+			document.querySelectorAll(
+				".architecture-diagram img, .implementation-gallery img, .dashboard-figure img",
+			),
 		);
 
 		if (!images.length || typeof HTMLDialogElement === "undefined" || !HTMLDialogElement.prototype.showModal) {
