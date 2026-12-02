@@ -37,7 +37,7 @@
 				<ul class="detail-list">
 					<li><strong>Kombinierte Steuerung:</strong> autonomes Tag-Following und manuelle Fernsteuerung ohne Konflikte, RPC-Timeouts oder verzögerte Antworten integrieren – bei klarer Oberfläche und geringem Rechenaufwand.</li>
 					<li><strong>Hauptsteuerungsklasse:</strong> E-Stop, Motorstrom und die sichere Verbindung zu SPOT verwalten sowie wichtige Zustände wie Betriebsmodus, Akkustand, Motorstrom und Verbindungsstatus anzeigen.</li>
-					<li><strong>Fiducial-Verhalten:</strong> alle Tags im Erkennungsbereich mit den Karameras von SPOT erkennen, die von der Bedienperson gewählte Markierung verfolgen und einem Master-Tag höchste Priorität geben.</li>
+					<li><strong>Fiducial-Verhalten:</strong> alle Tags im Erkennungsbereich mit den Kameras von SPOT erkennen, die von der Bedienperson gewählte Markierung verfolgen und einem Master-Tag höchste Priorität geben.</li>
 					<li><strong>Video und Übersteuerung:</strong> verfügbare Kamerabilder mit geringer Verzögerung übertragen und sicherstellen, dass manuelle Befehle stets Vorrang vor taggesteuerten Aktionen haben.</li>
 				</ul>
 			</section>
@@ -57,19 +57,19 @@
 				<section class="implementation-gallery" aria-label="Implementierungsmodule aus dem Projektbericht">
 					<figure>
 						<img src="../images/run_cmd.png" alt="Funktionsablauf des Starters run_cmd.py">
-						<figcaption><span class="caption-title">Starter — <code>run_cmd.py</code></span>Ein minimales Skript, das sein eigenes Verzeichnis ermittelt, ein neues Terminal öffnet und die Hauptsteuerung mit den nötigen Argumenten startet. So bleibt der Start konsistent und die Protokollausgabe leicht einsehbar.</figcaption>
+						<figcaption><span class="caption-title">Starter — <code>run_cmd.py</code></span>Ein minimalistischesf Skript, das sein eigenes Verzeichnis ermittelt, ein neues Terminal öffnet und die Hauptsteuerung mit den nötigen Argumenten startet. So bleibt der Start konsistent und die Protokollausgabe leicht einsehbar.</figcaption>
 					</figure>
 					<figure>
 						<img src="../images/spot_control_manager.png" alt="Funktionsablauf der Steuerung spot_control_manager.py">
-						<figcaption><span class="caption-title">Hauptsteuerung — <code>spot_control_manager.py</code></span>Baut die SDK-Verbindungen auf, verwaltet Zeitsynchronisation, Lease, E-Stop und Stromversorgung und zeigt die curses-Oberfläche. Die zyklische Schleife liest Tasteneingaben, zeigt den Robotenzustand und löst Aufstehen, Setzen, Stoppen, Bewegung, Kameraansicht und Fiducial-Following aus. Beim Beenden wird die Lease zurückgegeben und Hilfs-Threads werden gestoppt.</figcaption>
+						<figcaption><span class="caption-title">Hauptsteuerung — <code>spot_control_manager.py</code></span>Das Skript baut die SDK-Verbindungen auf, verwaltet Zeitsynchronisation, Lease, E-Stop und Stromversorgung und zeigt die curses-Oberfläche. Die zyklische Schleife liest Tasteneingaben, zeigt den Roboterzustand und löst Aufstehen, Setzen, Stoppen, Bewegung, Kameraansicht und Fiducial-Following aus. Beim Beenden wird die Lease zurückgegeben und Hilfs-Threads werden gestoppt.</figcaption>
 					</figure>
 					<figure>
 						<img src="../images/fiducial_follow.png" alt="Funktionsablauf des Verhaltensmoduls fiducial_follow.py">
-						<figcaption><span class="caption-title">Fiducial-Verhalten — <code>fiducial_follow.py</code></span>Erkennt AprilTag-Marker über den World-Object-Service, wählt den Master-Tag oder eine von der Bedienperson gewählte ID, berechnet Zielposition und versetzte Ausrichtung und sendet SE2-Trajektoriebefehle. Geschwindigkeitsbegrenzung und Hindernisvermeidung können aktiviert werden.</figcaption>
+						<figcaption><span class="caption-title">Fiducial-Verhalten — <code>fiducial_follow.py</code></span>Dieses Programm erkennt AprilTag-Marker über den World-Object-Service, wählt den Master-Tag oder eine von der Bedienperson gewählte ID, berechnet Zielposition und versetzte Ausrichtung und sendet SE2-Trajektoriebefehle. Geschwindigkeitsbegrenzung und Hindernisvermeidung können aktiviert werden.</figcaption>
 					</figure>
 					<figure>
 						<img src="../images/DisplayImageAsync.png" alt="Funktionsablauf der asynchronen Bildübertragung">
-						<figcaption><span class="caption-title">Live-Ansicht — <code>DisplayImageAsync</code></span>Überträgt ausgewählte Kamerabilder asynchron zur Bedienoberfläche. Die Live-Ansicht unterstützt die Situationswahrnehmung, hilft zu prüfen, ob ein Tag sichtbar ist, und bleibt auch während der Bewegung verfügbar.</figcaption>
+						<figcaption><span class="caption-title">Live-Ansicht — <code>DisplayImageAsync</code></span>Dieser Dienst überträgt ausgewählte Kamerabilder asynchron zur Bedienoberfläche. Die Live-Ansicht unterstützt die Situationswahrnehmung, hilft zu prüfen, ob ein Tag sichtbar ist, und bleibt auch während der Bewegung verfügbar.</figcaption>
 					</figure>
 				</section>
 			</section>
