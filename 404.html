@@ -21,6 +21,7 @@
 				// Keep the requested file, default to index.html
 				var file = path.replace(/^\/+/, "");
 				if (!file || file.endsWith("/")) file += "index.html";
+				else if (!/\.[a-zA-Z0-9]+$/.test(file.split("/").pop())) file += ".html";
 
 				location.replace("/" + lang + "/" + file + location.search + location.hash);
 			})();
