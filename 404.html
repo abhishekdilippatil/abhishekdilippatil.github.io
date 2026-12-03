@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Redirecting…</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="/style.css">
+		<script>
+			(function () {
+				var path = location.pathname;
+				// Don't redirect if already localized
+				if (/^\/(en|de)(\/|$)/.test(path)) return;
+
+				var langs = navigator.languages || [navigator.language || "en"];
+				var preferred = (langs[0] || "en").toLowerCase();
+				var lang = preferred.indexOf("de") === 0 ? "de" : "en";
+
+				// Keep the requested file, default to index.html
+				var file = path.replace(/^\/+/, "");
+				if (!file || file.endsWith("/")) file += "index.html";
+
+				location.replace("/" + lang + "/" + file + location.search + location.hash);
+			})();
+		</script>
+	</head>
+	<body class="home-page">
+		<main class="language-hub">
+			<p class="eyebrow">Project Portfolio</p>
+			<h1>Redirecting you to your preferred language</h1>
+			<p class="lead">If redirect does not happen automatically, choose your language below.</p>
+
+			<div class="language-grid">
+				<a class="lang-card" href="/en/index.html" lang="en">
+					<h2>English</h2>
+					<p>Open the English version of the project portfolio.</p>
+				</a>
+				<a class="lang-card" href="/de/index.html" lang="de">
+					<h2>Deutsch</h2>
+					<p>Zur deutschen Version des Projektportfolios wechseln.</p>
+				</a>
+			</div>
+
+			<noscript>
+				<p class="lead">JavaScript is disabled, so automatic language detection is unavailable.</p>
+			</noscript>
+		</main>
+	</body>
+</html>
