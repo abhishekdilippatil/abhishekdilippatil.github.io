@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Parametric Pedestrian Bridge | Abhishek Patil</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="../style.css">
+	</head>
+	<body>
+		<main class="detail-page">
+			<header class="topbar">
+				<a href="index.html" class="pill">Back to projects</a>
+				<nav class="language-switch" aria-label="Language switcher">
+					<a class="pill language-button active" href="bridge.html" lang="en" aria-label="English" aria-current="page">
+						<span class="language-flag" aria-hidden="true">🇬🇧</span>
+						<span class="language-code">EN</span>
+					</a>
+					<a class="pill language-button" href="../de/bridge.html" lang="de" aria-label="Deutsch">
+						<span class="language-flag" aria-hidden="true">🇩🇪</span>
+						<span class="language-code">DEU</span>
+					</a>
+				</nav>
+			</header>
+
+			<section class="detail-hero">
+				<p class="eyebrow">Intelligent Technical Design</p>
+				<h1>Parametric Pedestrian Bridge</h1>
+				<p class="detail-lede">An adaptive Revit bridge system with Dynamo-driven placement along a spline, IFC model exchange and a 4D construction schedule in DesiteMD.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Introduction</h2>
+				<p class="detail-description">This group project was developed for Advanced Building Information Modelling at Bauhaus-Universität Weimar, Faculty of Civil and Environmental Engineering, Chair of Intelligent Technical Design. The objective was to explore a challenging Revit use case and reduce repetitive modelling work through parametric families and Dynamo automation.</p>
+				<p class="detail-description">The initial concept was a reusable bridge whose dimensions and path could be controlled through user inputs. Feedback during the idea presentation led the team to extend the workflow to curved layouts and changing elevations.</p>
+				<ul class="fact-grid" aria-label="Project at a glance">
+					<li><span class="fact-value">4</span><span class="fact-label">custom Revit families</span></li>
+					<li><span class="fact-value">7</span><span class="fact-label">repeated bridge elements and piers</span></li>
+					<li><span class="fact-value">21 days</span><span class="fact-label">simulated construction programme</span></li>
+				</ul>
+				<h3>Project team</h3>
+				<p class="detail-description">Kuntal Pawan Dive, Abhishek Dilip Patil and Swaraj Sudhakar Sonawane.</p>
+				<p class="detail-description">Submitted to Prof. Dr.-Ing. Christian Koch, M.Sc. Jakob Taraben and M.Sc. Judith Krischler.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Parametric bridge system</h2>
+				<p class="image-hint">Click an image to enlarge it.</p>
+				<figure class="architecture-diagram">
+					<img src="../images/bim-bridge.jpg" alt="Completed parametric pedestrian bridge with repeated piers, railings, streetlamps and landscaped surroundings">
+					<figcaption>
+						<span class="caption-title">Completed Revit project</span>
+						<p>The assembled example combines repeated deck-and-pier components with custom railings, streetlamps, surrounding ground and trees. Although this example is straight, the underlying adaptive-family and Dynamo workflow also supports curved paths and ramps.</p>
+						<p>The main Generic Model Adaptive family combines the bridge deck and a nested tapered pillar. Adaptive points and reference geometry allow consecutive components to follow the selected path, while parameters control deck width, deck thickness and pillar dimensions.</p>
+					</figcaption>
+				</figure>
+				<h3>Reusable families</h3>
+				<p class="detail-description">Four custom families form the bridge system. The central bridge element and its nested pillar provide the structural geometry, while separate railing and streetlamp families complete the assembled project.</p>
+				<section class="implementation-gallery" aria-label="Parametric Revit families">
+					<figure>
+						<img src="../images/bim-parametric-family.jpg" alt="Adaptive bridge family in the Revit family editor with reference geometry and three adaptive points">
+						<figcaption><span class="caption-title">Adaptive bridge element</span>The main deck-and-pier family uses adaptive points and dimensional controls so repeated components can follow the selected spline.</figcaption>
+					</figure>
+					<figure>
+						<img src="../images/bim-pillar.jpg" alt="Nested tapered pillar family with reference planes and parametric dimensions">
+						<figcaption><span class="caption-title">Nested pillar</span>The tapered pillar subfamily is referenced to the adaptive geometry. Its vertical depth is later controlled automatically from the Dynamo graph.</figcaption>
+					</figure>
+					<figure>
+						<img src="../images/bim-railing.jpg" alt="Custom railing family with adaptive points and reference geometry">
+						<figcaption><span class="caption-title">Railing</span>A custom elongated railing family uses adaptive points and reference geometry to align with the bridge layout.</figcaption>
+					</figure>
+					<figure>
+						<img src="../images/bim-streetlamp.jpg" alt="Custom streetlamp family with a vertical pole, projecting arm and circular lamp head">
+						<figcaption><span class="caption-title">Streetlamp</span>The custom streetlamp family combines a dark vertical pole, projecting arm and circular lamp head for the completed pedestrian setting.</figcaption>
+					</figure>
+				</section>
+			</section>
+
+			<section class="detail-section">
+				<h2>Dynamo automation</h2>
+				<figure class="architecture-diagram">
+					<img src="../images/bim-dynamo.png" alt="Dynamo graph for selecting a spline, dividing it into points, placing adaptive bridge components and setting pillar depths">
+					<figcaption>
+						<span class="caption-title">Spline-based component placement</span>
+						<p>The user selects a spline in the Revit project and specifies how many bridge elements to place. The graph divides the curve into points, reorganises consecutive point pairs and uses them to place the adaptive components.</p>
+						<p>It also reads point elevations and sets each component's pillar depth down to Level 0. This avoids manually positioning every segment and allows the same workflow to handle curvature, changing elevations and ramps.</p>
+					</figcaption>
+				</figure>
+			</section>
+
+			<section class="detail-section">
+				<h2>From IFC exchange to 4D simulation</h2>
+				<figure class="architecture-diagram">
+					<img src="../images/bim-schedule.jpg" alt="DesiteMD activity schedule for the bridge construction simulation">
+					<figcaption>
+						<span class="caption-title">Construction schedule in DesiteMD</span>
+						<p>After troubleshooting missing project parameters, the team exported an IFC model and imported it into DesiteMD. Custom selection sets connect model elements to activities, dependencies and quantities in the construction schedule.</p>
+						<p>The academic simulation runs from 1–30 June 2025 and totals 21 days. It sequences the surroundings, seven pillars, seven bridge elements, two railings and six streetlamps; these dates represent a simulated construction programme rather than a built project.</p>
+					</figcaption>
+				</figure>
+				<h3>Documented process</h3>
+				<figure class="dashboard-figure">
+					<img src="../images/bim-bpmn.jpg" alt="BPMN process map showing team responsibilities and the BIM project workflow">
+					<figcaption><span class="caption-title">BPMN workflow</span>The process map documents responsibilities and deliverables from concept development and family creation through Dynamo automation, Revit assembly, IFC exchange, DesiteMD simulation, presentation and final reporting.</figcaption>
+				</figure>
+			</section>
+
+			<section class="detail-section resources-section">
+				<h2>Project resources</h2>
+				<div class="resource-list">
+					<a class="resource-link resource-icon-link" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fraw.githubusercontent.com%2Fabhishekdilippatil%2FParametric-Bridge%2Fmain%2FAdvancedBIM_Group_22_ProjectReport.pdf" target="_blank" rel="noopener noreferrer">
+						<svg class="resource-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6z" /><path fill="var(--surface)" d="M15 2v6h6" /><text x="8" y="18" fill="var(--surface)" font-size="5" font-weight="700">PDF</text></svg>
+						<span>Project report (PDF)</span>
+					</a>
+					<a class="resource-link resource-icon-link github-link" href="https://github.com/abhishekdilippatil/Parametric-Bridge" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
+						<svg class="resource-icon github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3" /></svg>
+						<span>GitHub repository</span>
+					</a>
+				</div>
+			</section>
+		</main>
+		<footer class="site-footer" data-site-footer></footer>
+		<script src="../js/site-footer.js"></script>
+		<script src="../js/spot-images.js" defer></script>
+	</body>
+</html>

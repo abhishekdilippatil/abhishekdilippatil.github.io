@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="de">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Parametrische Fußgängerbrücke | Abhishek Patil</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="../style.css">
+	</head>
+	<body>
+		<main class="detail-page">
+			<header class="topbar">
+				<a href="index.html" class="pill">Zurück zu den Projekten</a>
+				<nav class="language-switch" aria-label="Sprachwechsel">
+					<a class="pill language-button" href="../en/bridge.html" lang="en" aria-label="English">
+						<span class="language-flag" aria-hidden="true">🇬🇧</span>
+						<span class="language-code">EN</span>
+					</a>
+					<a class="pill language-button active" href="bridge.html" lang="de" aria-label="Deutsch" aria-current="page">
+						<span class="language-flag" aria-hidden="true">🇩🇪</span>
+						<span class="language-code">DEU</span>
+					</a>
+				</nav>
+			</header>
+
+			<section class="detail-hero">
+				<p class="eyebrow">Intelligentes Technisches Design</p>
+				<h1>Parametrische Fußgängerbrücke</h1>
+				<p class="detail-lede">Ein adaptives Revit-Brückensystem mit Dynamo-gesteuerter Platzierung entlang einer Spline, IFC-Modellaustausch und 4D-Terminplanung in DesiteMD.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Einleitung</h2>
+				<p class="detail-description">Dieses Gruppenprojekt entstand im Modul Advanced Building Information Modelling an der Bauhaus-Universität Weimar, Fakultät Bau und Umwelt, Professur Intelligentes Technisches Entwerfen. Ziel war es, einen anspruchsvollen Revit-Anwendungsfall zu untersuchen und wiederkehrende Modellierungsschritte durch parametrische Familien und Dynamo-Automatisierung zu reduzieren.</p>
+				<p class="detail-description">Das Ausgangskonzept war eine wiederverwendbare Brücke, deren Abmessungen und Verlauf über Benutzereingaben gesteuert werden können. Nach der Ideenpräsentation erweiterte das Team den Workflow auf gekrümmte Verläufe und wechselnde Höhenlagen.</p>
+				<ul class="fact-grid" aria-label="Projekt auf einen Blick">
+					<li><span class="fact-value">4</span><span class="fact-label">eigene Revit-Familien</span></li>
+					<li><span class="fact-value">7</span><span class="fact-label">Brückenelemente und Pfeiler</span></li>
+					<li><span class="fact-value">21 Tage</span><span class="fact-label">simuliertes Bauprogramm</span></li>
+				</ul>
+				<h3>Projektteam</h3>
+				<p class="detail-description">Kuntal Pawan Dive, Abhishek Dilip Patil und Swaraj Sudhakar Sonawane.</p>
+				<p class="detail-description">Eingereicht bei Prof. Dr.-Ing. Christian Koch, M.Sc. Jakob Taraben und M.Sc. Judith Krischler.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Parametrisches Brückensystem</h2>
+				<p class="image-hint">Klicken Sie auf ein Bild, um es zu vergrößern.</p>
+				<figure class="architecture-diagram">
+					<img src="../images/bim-bridge.jpg" alt="Fertige parametrische Fußgängerbrücke mit wiederholten Pfeilern, Geländern, Straßenlampen und gestalteter Umgebung">
+					<figcaption>
+						<span class="caption-title">Fertiges Revit-Projekt</span>
+						<p>Das zusammengesetzte Beispiel verbindet wiederholte Deck- und Pfeilerkomponenten mit eigenen Geländern, Straßenlampen, umgebendem Gelände und Bäumen. Obwohl dieses Beispiel gerade ist, unterstützen die adaptive Familie und der Dynamo-Workflow auch gekrümmte Verläufe und Rampen.</p>
+						<p>Die zentrale adaptive Familie für generische Modelle kombiniert das Brückendeck mit einem verschachtelten, sich verjüngenden Pfeiler. Adaptive Punkte und Referenzgeometrie ermöglichen es den aufeinanderfolgenden Komponenten, dem gewählten Verlauf zu folgen. Parameter steuern unter anderem Deckbreite, Deckdicke und Pfeilerabmessungen.</p>
+					</figcaption>
+				</figure>
+				<h3>Wiederverwendbare Familien</h3>
+				<p class="detail-description">Vier eigene Familien bilden das Brückensystem. Das zentrale Brückenelement und sein verschachtelter Pfeiler bilden die tragende Geometrie, während separate Geländer- und Straßenlampenfamilien das Projekt ergänzen.</p>
+				<section class="implementation-gallery" aria-label="Parametrische Revit-Familien">
+					<figure>
+						<img src="../images/bim-parametric-family.jpg" alt="Adaptive Brückenfamilie im Revit-Familieneditor mit Referenzgeometrie und drei adaptiven Punkten">
+						<figcaption><span class="caption-title">Adaptives Brückenelement</span>Die zentrale Deck- und Pfeilerfamilie nutzt adaptive Punkte und Dimensionssteuerung, damit wiederholte Komponenten der gewählten Spline folgen können.</figcaption>
+					</figure>
+					<figure>
+						<img src="../images/bim-pillar.jpg" alt="Verschachtelte, sich verjüngende Pfeilerfamilie mit Referenzebenen und parametrischen Abmessungen">
+						<figcaption><span class="caption-title">Verschachtelter Pfeiler</span>Die sich verjüngende Pfeilerunterfamilie ist auf die adaptive Geometrie referenziert. Ihre vertikale Tiefe wird später automatisch durch den Dynamo-Graphen gesteuert.</figcaption>
+					</figure>
+					<figure>
+						<img src="../images/bim-railing.jpg" alt="Eigene Geländerfamilie mit adaptiven Punkten und Referenzgeometrie">
+						<figcaption><span class="caption-title">Geländer</span>Eine eigene langgestreckte Geländerfamilie nutzt adaptive Punkte und Referenzgeometrie, um sich am Brückenverlauf auszurichten.</figcaption>
+					</figure>
+					<figure>
+						<img src="../images/bim-streetlamp.jpg" alt="Eigene Straßenlampenfamilie mit vertikalem Mast, auskragendem Arm und rundem Lampenkopf">
+						<figcaption><span class="caption-title">Straßenlampe</span>Die eigene Straßenlampenfamilie kombiniert einen dunklen vertikalen Mast, einen auskragenden Arm und einen runden Lampenkopf für die gestaltete Fußgängerumgebung.</figcaption>
+					</figure>
+				</section>
+			</section>
+
+			<section class="detail-section">
+				<h2>Dynamo-Automatisierung</h2>
+				<figure class="architecture-diagram">
+					<img src="../images/bim-dynamo.png" alt="Dynamo-Graph zur Auswahl einer Spline, Unterteilung in Punkte, Platzierung adaptiver Brückenkomponenten und Steuerung der Pfeilertiefen">
+					<figcaption>
+						<span class="caption-title">Spline-basierte Komponentenplatzierung</span>
+						<p>Die Benutzerin oder der Benutzer wählt eine Spline im Revit-Projekt und legt die Anzahl der zu platzierenden Brückenelemente fest. Der Graph unterteilt die Kurve in Punkte, ordnet aufeinanderfolgende Punktpaare neu und nutzt sie zur Platzierung der adaptiven Komponenten.</p>
+						<p>Außerdem liest er die Höhen der Punkte aus und setzt die Pfeilertiefe jeder Komponente bis auf Ebene 0. Dadurch entfällt die manuelle Positionierung jedes Segments, und derselbe Workflow kann Krümmungen, wechselnde Höhenlagen und Rampen verarbeiten.</p>
+					</figcaption>
+				</figure>
+			</section>
+
+			<section class="detail-section">
+				<h2>Vom IFC-Austausch zur 4D-Simulation</h2>
+				<figure class="architecture-diagram">
+					<img src="../images/bim-schedule.jpg" alt="DesiteMD-Aktivitätenplan für die Simulation des Brückenbaus">
+					<figcaption>
+						<span class="caption-title">Terminplanung in DesiteMD</span>
+						<p>Nach der Behebung fehlender Projektparameter exportierte das Team ein IFC-Modell und importierte es in DesiteMD. Eigene Auswahlmengen verbinden Modellelemente mit Aktivitäten, Abhängigkeiten und Mengen im Terminplan.</p>
+						<p>Die akademische Simulation läuft vom 1. bis 30. Juni 2025 und umfasst 21 Tage. Sie berücksichtigt die Umgebung, sieben Pfeiler, sieben Brückenelemente, zwei Geländer und sechs Straßenlampen. Die Angaben beschreiben ein simuliertes Bauprogramm und nicht die Dauer eines realisierten Bauprojekts.</p>
+					</figcaption>
+				</figure>
+				<h3>Dokumentierter Prozess</h3>
+				<figure class="dashboard-figure">
+					<img src="../images/bim-bpmn.jpg" alt="BPMN-Prozessübersicht mit Teamverantwortlichkeiten und dem BIM-Projektworkflow">
+					<figcaption><span class="caption-title">BPMN-Workflow</span>Die Prozessübersicht dokumentiert Verantwortlichkeiten und Ergebnisse von der Ideenentwicklung und Familienerstellung über Dynamo-Automatisierung, Revit-Zusammenstellung, IFC-Austausch und DesiteMD-Simulation bis zur Präsentation und zum Abschlussbericht.</figcaption>
+				</figure>
+			</section>
+
+			<section class="detail-section resources-section">
+				<h2>Projektressourcen</h2>
+				<div class="resource-list">
+					<a class="resource-link resource-icon-link" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fraw.githubusercontent.com%2Fabhishekdilippatil%2FParametric-Bridge%2Fmain%2FAdvancedBIM_Group_22_ProjectReport.pdf" target="_blank" rel="noopener noreferrer">
+						<svg class="resource-icon pdf-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v15H6z" /><path fill="var(--surface)" d="M15 2v6h6" /><text x="8" y="18" fill="var(--surface)" font-size="5" font-weight="700">PDF</text></svg>
+						<span>Projektbericht (PDF)</span>
+					</a>
+					<a class="resource-link resource-icon-link github-link" href="https://github.com/abhishekdilippatil/Parametric-Bridge" target="_blank" rel="noopener noreferrer" aria-label="GitHub-Repository" title="GitHub-Repository">
+						<svg class="resource-icon github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3" /></svg>
+						<span>GitHub-Repository</span>
+					</a>
+				</div>
+			</section>
+		</main>
+		<footer class="site-footer" data-site-footer></footer>
+		<script src="../js/site-footer.js"></script>
+		<script src="../js/spot-images.js" defer></script>
+	</body>
+</html>
