@@ -950,6 +950,12 @@ a {
 	line-height: 1.6;
 }
 
+.site-footer .site-footer-credit {
+	margin-top: 0.35rem;
+	font-size: 0.75rem;
+	letter-spacing: 0.02em;
+}
+
 .site-footer a {
 	color: var(--accent-2);
 	font-weight: 700;
