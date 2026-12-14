@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Weimar Grocery Price Tracker | Abhishek Patil</title>
+		<meta name="description" content="Ein QGIS-Projekt zu Lebensmittelpreisen und zur fußläufigen Erreichbarkeit von Geschäften aus Studentenwohnheimen in Weimar, mit Kartenblatt als PDF.">
+		<meta name="robots" content="index,follow">
+		<meta name="theme-color" content="#006d60">
+		<link rel="canonical" href="https://abhishekdilippatil.github.io/de/gis.html">
+		<link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/gis.html">
+		<link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/gis.html">
+		<link rel="alternate" hreflang="x-default" href="https://abhishekdilippatil.github.io/en/index.html">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Abhishek Patil | Project Portfolio">
+		<meta property="og:locale" content="de_DE">
+		<meta property="og:title" content="Weimar Grocery Price Tracker | Abhishek Patil">
+		<meta property="og:description" content="Ein QGIS-Projekt zu Lebensmittelpreisen und zur fußläufigen Erreichbarkeit von Geschäften aus Studentenwohnheimen in Weimar, mit Kartenblatt als PDF.">
+		<meta property="og:url" content="https://abhishekdilippatil.github.io/de/gis.html">
+		<meta property="og:image" content="https://abhishekdilippatil.github.io/images/gis-map-sheet.jpg">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="Weimar Grocery Price Tracker | Abhishek Patil">
+		<meta name="twitter:description" content="Ein QGIS-Projekt zu Lebensmittelpreisen und zur fußläufigen Erreichbarkeit von Geschäften aus Studentenwohnheimen in Weimar, mit Kartenblatt als PDF.">
+		<meta name="twitter:image" content="https://abhishekdilippatil.github.io/images/gis-map-sheet.jpg">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="../style.css">
+	</head>
+	<body>
+		<main class="detail-page">
+			<header class="topbar">
+				<a href="index.html" class="pill">Zurück zu den Projekten</a>
+				<nav class="language-switch" aria-label="Sprachauswahl">
+					<a class="pill language-button" href="../en/gis.html" lang="en" aria-label="English">
+						<span class="language-flag" aria-hidden="true">🇬🇧</span>
+						<span class="language-code">EN</span>
+					</a>
+					<a class="pill language-button active" href="gis.html" lang="de" aria-label="Deutsch" aria-current="page">
+						<span class="language-flag" aria-hidden="true">🇩🇪</span>
+						<span class="language-code">DEU</span>
+					</a>
+				</nav>
+			</header>
+
+			<section class="detail-hero">
+				<p class="eyebrow">Raumbezogene Informationssysteme</p>
+				<h1>Weimar Grocery Price Tracker</h1>
+				<p class="detail-lede">Ein QGIS-Projekt, das wöchentliche Lebensmittelpreise mit Standorten von Geschäften und der Erreichbarkeit von Studentenwohnheimen in Weimar verbindet und als Kartenblatt im PDF-Format präsentiert.</p>
+				<div class="detail-actions">
+					<a class="action-button" href="https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fraw.githubusercontent.com%2Fabhishekdilippatil%2FGIS-Project%2Fmain%2FWeimar%2520Grocery%2520Price%2520Tracker_Final%2520Project_Group%252011.pdf" target="_blank" rel="noopener noreferrer">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3h7v7"></path><path d="M21 3 10 14"></path><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"></path></svg>
+						<span>Kartenblatt öffnen (PDF)</span>
+					</a>
+				</div>
+			</section>
+
+			<section class="detail-section">
+				<h2>Einleitung</h2>
+				<p class="detail-description">Dieses Gruppenprojekt entstand im Modul Raumbezogene Informationssysteme (GIS) im Wintersemester 2024/25 an der Bauhaus-Universität Weimar, Professur Computer Vision in Engineering. Die Aufgabe war, eine eigene GIS-Fragestellung mit räumlichem Bezug in Weimar zu bearbeiten, vorhandene Geodaten mit zusätzlichen Daten zu kombinieren, Attribut- und geometrische Abfragen zu nutzen und die Ergebnisse als übersichtliches Kartenblatt darzustellen.</p>
+				<p class="detail-description">Das Team untersuchte, an welchen Wochentagen ausgewählte Lebensmittel in welchen Geschäften besonders günstig sind und wie gut Studierende diese Geschäfte von ihren Wohnheimen aus zu Fuß erreichen.</p>
+				<ul class="fact-grid" aria-label="Projekt auf einen Blick">
+					<li><span class="fact-value">6</span><span class="fact-label">erfasste Lebensmittel</span></li>
+					<li><span class="fact-value">500 m</span><span class="fact-label">Schwellenwert für Fußläufigkeit</span></li>
+					<li><span class="fact-value">1</span><span class="fact-label">Kartenblatt als PDF</span></li>
+				</ul>
+				<h3>Projektteam</h3>
+				<p class="detail-description">Siddhi Vilas Khadtare, Abhishek Dilip Patil, Gopal Dagaji Patil, Shriya Singh, Swaraj Sudhakar Sonawane und Kirti Prashant Thakur.</p>
+				<p class="detail-description">Modulleitung: Prof. Dr.-Ing. Volker Rodehorst.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Daten und Methode</h2>
+				<p class="detail-description">Vorhandene Standorte von Lebensmittelgeschäften und Studentenwohnheimen wurden mit selbst erhobenen wöchentlichen Preisdaten kombiniert. Der Warenkorb umfasst Milch, Toastbrot, Gouda, Eier, Hähnchen, Zwiebeln und Tomaten. Attributabfragen ordneten die Geschäfte Preiskategorien zu, während räumliche Abfragen die Wohnheime als fußläufig erreichbar innerhalb von 500 m oder nicht fußläufig erreichbar jenseits dieser Distanz einordneten.</p>
+				<p class="detail-description">Die geschätzten täglichen Ausgaben wurden von Montag bis Freitag verglichen, um günstigere Einkaufstage zu identifizieren. Das Kartenblatt fasst außerdem die Preiskategorien der Geschäfte und die Erreichbarkeit der Wohnheime in Diagrammen zusammen.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Karten- und Diagrammergebnisse</h2>
+				<p class="image-hint">Klicken Sie auf ein Bild, um es zu vergrößern.</p>
+				<section class="implementation-gallery" aria-label="Diagramme zur Preisanalyse">
+					<figure class="gallery-tall">
+						<img loading="lazy" decoding="async" src="../images/gis-price-trends.svg" alt="Balkendiagramm zum wöchentlichen Preisverlauf ausgewählter Lebensmittel in Weimarer Geschäften">
+						<figcaption><span class="caption-title">Günstigste Einkaufstage</span>Die wöchentlichen Preisverläufe vergleichen die Ausgaben von Montag bis Freitag für Geschäfte und Adressen in Weimar.</figcaption>
+					</figure>
+					<figure class="gallery-tall">
+						<img loading="lazy" decoding="async" src="../images/gis-price-fluctuations.svg" alt="Diagramm zu täglichen Preisschwankungen ausgewählter Lebensmittel in Weimarer Geschäften">
+						<figcaption><span class="caption-title">Preisschwankungen nach Wochentag</span>Die täglichen Schwankungen zeigen, wie sich die geschätzten Kosten des Warenkorbs im Wochenverlauf verändern.</figcaption>
+					</figure>
+				</section>
+			</section>
+
+			<section class="detail-section">
+				<h2>Ergebnisse der Analyse</h2>
+				<p class="detail-description">Der Vergleich zeigt Unterschiede zwischen Geschäften und Wochentagen, statt Lebensmittelpreise als feste Werte zu behandeln. Außerdem verbindet er Preisinformationen mit dem Standort: Ein günstigeres Geschäft ist weniger nützlich, wenn es schwer zu erreichen ist.</p>
+				<p class="detail-description">Die Grocery Store Pricing Categories teilen die 26 Supermärkte in vier Preisgruppen ein: 11 Geschäfte mit eher hohen Preisen (High Mid, 42,3 %), 10 mit eher niedrigen Preisen (Low Mid, 38,5 %), 3 mit niedrigen Preisen (Low, 11,5 %) und 2 mit hohen Preisen (High, 7,69 %). Die meisten Geschäfte liegen damit in den beiden mittleren Kategorien, während nur wenige zu den günstigsten oder teuersten Extremen gehören.</p>
+				<p class="detail-description">Bei den bewerteten Wohnheimen liegen 53,8 % innerhalb von 500 m um ein Lebensmittelgeschäft und 46,2 % jenseits dieses Schwellenwerts. Dadurch wird der Wohnort mit der alltäglichen Einkaufserreichbarkeit verknüpft.</p>
+			</section>
+
+			<section class="detail-section resources-section">
+				<h2>Projektressourcen</h2>
+				<div class="resource-list">
+					<a class="resource-link resource-icon-link github-link" href="https://github.com/abhishekdilippatil/GIS-Project" target="_blank" rel="noopener noreferrer" aria-label="GitHub-Repository" title="GitHub-Repository">
+						<svg class="resource-icon github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3" /></svg>
+						<span>GitHub-Repository</span>
+					</a>
+				</div>
+			</section>
+		</main>
+		<footer class="site-footer" data-site-footer></footer>
+		<script src="../js/site-footer.js"></script>
+		<script src="../js/spot-images.js" defer></script>
+	</body>
+</html>

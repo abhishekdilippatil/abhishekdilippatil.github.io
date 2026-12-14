@@ -40,4 +40,14 @@
 		<lastmod>2026-12-14</lastmod>
 		<xhtml:link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/bridge.html"/>
 	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/en/gis.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/gis.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/de/gis.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/gis.html"/>
+	</url>
 </urlset>
