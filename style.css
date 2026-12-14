@@ -5,8 +5,10 @@
 	--bg-2: #d8ecff;
 	--ink: #1d2b2a;
 	--ink-soft: #3f5351;
-	--accent: #d95f34;
-	--accent-2: #007d6d;
+	--accent: #b84a24;
+	--accent-2: #006d60;
+	--on-accent: #ffffff;
+	--on-accent-2: #ffffff;
 	--card: rgba(255, 255, 255, 0.72);
 	--surface: #ffffff;
 	--surface-soft: rgba(255, 255, 255, 0.88);
@@ -50,6 +52,11 @@ p {
 a {
 	color: inherit;
 	text-decoration: none;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+	outline: 3px solid var(--accent-2);
+	outline-offset: 3px;
 }
 
 .eyebrow {
@@ -139,7 +146,7 @@ a {
 
 .pill.active {
 	background: var(--accent-2);
-	color: #fff;
+	color: var(--on-accent-2);
 	border-color: transparent;
 }
 
@@ -283,7 +290,7 @@ a {
 
 .button-link {
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 	border-radius: 12px;
 	padding: 0.42rem 0.72rem;
 	font-size: 0.9rem;
@@ -321,6 +328,8 @@ a {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
+	max-width: 100%;
+	min-width: 0;
 	padding: 0.5rem 0.8rem;
 	border: 1px solid var(--card-stroke);
 	border-radius: 999px;
@@ -328,7 +337,13 @@ a {
 	color: var(--ink);
 	font-size: 0.95rem;
 	font-weight: 700;
+	overflow-wrap: anywhere;
 	transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.contact-link span {
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
 
 .contact-link svg {
@@ -342,11 +357,6 @@ a {
 	color: var(--accent-2);
 	border-color: var(--accent-2);
 	transform: translateY(-1px);
-}
-
-.contact-link:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 2px;
 }
 
 /* ---------- Detail pages ---------- */
@@ -396,6 +406,8 @@ a {
 
 .detail-hero h1 {
 	font-size: clamp(2rem, 4.5vw, 4.5rem);
+	overflow-wrap: anywhere;
+	hyphens: auto;
 }
 
 .detail-page :where(p, li) {
@@ -415,7 +427,7 @@ a {
 	align-items: center;
 	gap: 0.55rem;
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 	border: 2px solid var(--accent);
 	border-radius: 999px;
 	padding: 0.6rem 1rem;
@@ -445,7 +457,7 @@ a {
 .action-button.secondary:hover,
 .action-button.secondary:focus-visible {
 	background: var(--accent-2);
-	color: #fff;
+	color: var(--on-accent-2);
 }
 
 .fact-grid {
@@ -509,6 +521,11 @@ a {
 	margin-top: 1rem;
 	border: 1px solid var(--card-stroke);
 	border-radius: 12px;
+}
+
+.table-wrap:focus-visible {
+	outline: 3px solid var(--accent-2);
+	outline-offset: 2px;
 }
 
 .data-table {
@@ -637,7 +654,7 @@ a {
 	height: 1.4rem;
 	border-radius: 50%;
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 	font-size: 0.9rem;
 }
 
@@ -881,7 +898,7 @@ a {
 .lightbox-button:hover,
 .lightbox-button:focus-visible {
 	background: var(--accent-2);
-	color: #fff;
+	color: var(--on-accent-2);
 }
 
 .lightbox-button:focus-visible {
@@ -892,7 +909,7 @@ a {
 .lightbox-close:hover,
 .lightbox-close:focus-visible {
 	background: var(--accent);
-	color: #fff;
+	color: var(--on-accent);
 }
 
 .lightbox-zoom-level {
@@ -1003,6 +1020,21 @@ a {
 	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+
+	.zoomable {
+		cursor: pointer;
+	}
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 680px) {
 	.topbar {
@@ -1033,6 +1065,8 @@ a {
 		--ink-soft: #c1d0cc;
 		--accent: #f07a4d;
 		--accent-2: #42b6a4;
+		--on-accent: #1d2b2a;
+		--on-accent-2: #1d2b2a;
 		--card: rgba(22, 36, 37, 0.84);
 		--surface: #1a2a2b;
 		--surface-soft: rgba(26, 42, 43, 0.94);

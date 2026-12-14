@@ -21,11 +21,11 @@ projectCards.forEach((card) => {
 	img.style.objectPosition = imagePosition;
 
 	let isActive = false;
+	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-	// Preload GIF previews
-	if (isGif) {
-		const preload = new Image();
-		preload.src = animation;
+	// Animated previews are loaded only on user intent, never on page load.
+	function prefersStaticPreview() {
+		return reduceMotion.matches;
 	}
 
 	// Restore the static image and stop any active media.
@@ -50,6 +50,8 @@ projectCards.forEach((card) => {
 
 	// Start the GIF or MP4 preview.
 	function playAnimation() {
+		if (prefersStaticPreview()) return;
+
 		if (activeStop && activeCard !== card) {
 			activeStop();
 		}

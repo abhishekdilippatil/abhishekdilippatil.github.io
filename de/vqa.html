@@ -4,7 +4,27 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Visual Questionnaire Analytics | Abhishek Patil</title>
+		<meta name="description" content="Entdecken Sie VisQuA, ein interaktives D3.js-Dashboard zur Analyse einer Umfrage mit 2.252 Teilnehmenden zur Cybersicherheit in vier koordinierten Ansichten.">
+		<meta name="robots" content="index,follow">
+		<meta name="theme-color" content="#006d60">
+		<link rel="canonical" href="https://abhishekdilippatil.github.io/de/vqa.html">
+		<link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/vqa.html">
+		<link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/vqa.html">
+		<link rel="alternate" hreflang="x-default" href="https://abhishekdilippatil.github.io/en/index.html">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Abhishek Patil | Project Portfolio">
+		<meta property="og:locale" content="de_DE">
+		<meta property="og:title" content="Visual Questionnaire Analytics | Abhishek Patil">
+		<meta property="og:description" content="Entdecken Sie VisQuA, ein interaktives D3.js-Dashboard zur Analyse einer Umfrage mit 2.252 Teilnehmenden zur Cybersicherheit in vier koordinierten Ansichten.">
+		<meta property="og:url" content="https://abhishekdilippatil.github.io/de/vqa.html">
+		<meta property="og:image" content="https://abhishekdilippatil.github.io/images/visqua-dashboard.png">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="Visual Questionnaire Analytics | Abhishek Patil">
+		<meta name="twitter:description" content="Entdecken Sie VisQuA, ein interaktives D3.js-Dashboard zur Analyse einer Umfrage mit 2.252 Teilnehmenden zur Cybersicherheit in vier koordinierten Ansichten.">
+		<meta name="twitter:image" content="https://abhishekdilippatil.github.io/images/visqua-dashboard.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="../style.css">
@@ -58,7 +78,7 @@
 				<p class="detail-description">Das Dashboard wurde entwickelt, um zwei Fragen zu beantworten:</p>
 				<ul class="question-list">
 					<li><strong>Forschungsfrage 1</strong>Inwieweit stimmen die Präferenzen der Teilnehmenden für den Empfang von Informationen zur Cybersicherheit mit ihren bisherigen Erfahrungen überein, und wie variieren diese Präferenzen nach Formatkombinationen und Zeitinvestition zwischen demografischen Gruppen?</li>
-					<li><strong>Forschungsfrage 2</strong>Beeinflusst die bisherige Erfahrung mit Cybersecurity-Medien, was Menschen heute bevorzugen, und wirkt sich dies wiederum darauf aus, wie viel Zeit sie bereit sind, in das Lernen über Cybersicherheit zu investieren?</li>
+					<li><strong>Forschungsfrage 2</strong>Hängen frühere Erfahrungen mit Cybersicherheitsmedien mit den aktuellen Präferenzen zusammen? Hängen sie auch mit der Zeit zusammen, die Menschen für das Lernen über Cybersicherheit aufwenden möchten?</li>
 				</ul>
 				<p class="detail-description">Die fünf folgenden Umfragefragen wurden ausgewählt, weil sie zusammen frühere Erfahrungen, subjektive Bewertung, zukünftige Präferenz und die Bereitschaft zur Zeitinvestition verbinden.</p>
 			</section>
@@ -66,7 +86,7 @@
 			<section class="detail-section dataset-section">
 				<h2>Datensatz</h2>
 				<p class="detail-description">Die Visualisierung verwendet eine bestehende Umfrage zu Bildung und Bewusstsein im Bereich Cybersicherheit, die in Schweden an der Jönköping University von Kävrestad, Fallatah et al. (2023) durchgeführt wurde. Der Datensatz umfasst 2.252 Teilnehmende und mischt Multiple-Choice-, Likert-, Ranking- und Freitextfragen.</p>
-				<div class="table-wrap">
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollbare Tabelle mit einem Überblick über den Datensatz">
 					<table class="data-table" aria-label="Überblick über den Datensatz">
 						<thead>
 							<tr><th scope="col">Eigenschaft</th><th scope="col">Details</th></tr>
@@ -87,7 +107,7 @@
 			<section class="detail-section survey-section">
 				<h2>Verwendete Umfragefragen</h2>
 				<p class="detail-description">Fünf Fragen wurden aus dem Fragebogen ausgewählt, um die Datengeschichte zu erzählen.</p>
-				<div class="table-wrap">
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollbare Tabelle der im Dashboard verwendeten Umfragefragen">
 					<table class="data-table" aria-label="Im Dashboard verwendete Umfragefragen">
 						<thead>
 							<tr><th scope="col">ID</th><th scope="col">Frage</th><th scope="col">Typ</th><th scope="col">Verwendung im Dashboard</th></tr>
@@ -116,7 +136,7 @@
 					<h3>Vier koordinierte Ansichten</h3>
 					<p class="detail-description">Jede Ansicht beantwortet einen anderen Teil der Forschungsfragen; alle vier werden bei jeder Filteränderung neu gezeichnet.</p>
 					<ul class="detail-list">
-						<li><strong>Matrix:</strong> erhaltene Kanäle im Vergleich zu bevorzugten Rängen, mit Q2-Rückmeldung als Gesichtern.</li>
+						<li><strong>Matrix:</strong> erhaltene Kanäle im Vergleich zu Präferenzrängen, mit Q2-Rückmeldung als Gesichtern.</li>
 						<li><strong>Verschachtelte Balken:</strong> bevorzugte Medien, unterteilt nach der Wertschätzung des erhaltenen Kanals.</li>
 						<li><strong>UpSet-Plot:</strong> die häufigsten Kombinationen von Kanälen, umschaltbar von Top 20 bis alle Kombinationen.</li>
 						<li><strong>Trellis:</strong> Präferenzränge nach der wöchentlichen Zeitinvestition aufgeschlüsselt.</li>
@@ -135,20 +155,20 @@
 				</div>
 				<section class="implementation-gallery" aria-label="Ansichten des Dashboards">
 					<figure class="gallery-tall">
-						<img src="../images/visqua-matrix.png" alt="Matrix aus erhaltenen und bevorzugten Kanälen mit Emoji-Feedback">
+						<img loading="lazy" decoding="async" src="../images/visqua-matrix.png" alt="Matrix aus erhaltenen und bevorzugten Kanälen mit Emoji-Feedback">
 						<figcaption><span class="caption-title">Erhaltene × bevorzugte Kanäle</span>Jede Zelle ist in drei vertikale Abschnitte für die Präferenzränge 1–3 geteilt. Die oberen Balken zeigen, wie häufig ein Kanal erhalten wurde; Emoji-Gesichter unter der X-Achse kodieren die sieben Zustimmungswerte aus Q2. Ein Klick auf einen Zellabschnitt filtert das restliche Dashboard.</figcaption>
 					</figure>
 					<figure>
-						<img src="../images/visqua-experience.png" alt="Verschachtelte Balkendiagramme zu bevorzugten Medien und Wertschätzung">
+						<img loading="lazy" decoding="async" src="../images/visqua-experience.png" alt="Verschachtelte Balkendiagramme zu bevorzugten Medien und Wertschätzung">
 						<figcaption><span class="caption-title">Verschachtelte Wertschätzungsbalken</span>Die unteren Balken zählen bevorzugte Medien; die gestapelten Balken darüber teilen die Wertschätzung in niedrig (1–2), mittel (3–4) und hoch (5–6). Beim Überfahren werden Prozentsätze eingeblendet; ein Klick auf einen Medienbalken filtert die Ansicht.</figcaption>
 					</figure>
 					<figure>
-						<img src="../images/visqua-upset.png" alt="UpSet-Plot der häufigsten Kombinationen von Kanälen zur Cybersicherheit">
+						<img loading="lazy" decoding="async" src="../images/visqua-upset.png" alt="UpSet-Plot der häufigsten Kombinationen von Kanälen zur Cybersicherheit">
 						<figcaption><span class="caption-title">UpSet-Plot</span>Zeigt die häufigsten Kombinationen von Kanälen, über die Teilnehmende erreicht wurden. Radiobuttons wechseln zwischen Top 20, 40, 80, 100 und allen Kombinationen; ein Klick auf eine Spalte filtert den Datensatz. Die Top-20-Kombinationen zusammen erfassen etwa 55 % der Teilnehmenden, die mindestens einen Kanal ausgewählt haben.</figcaption>
 					</figure>
 					<figure class="gallery-tall">
-						<img src="../images/visqua-trellis.png" alt="Trellis aus Lollipop-Diagrammen zu Präferenzen nach wöchentlicher Zeitinvestition">
-						<figcaption><span class="caption-title">Trellis aus Lollipops</span>Kleine Multiples für jede wöchentliche Zeitinvestition (1, 5, 15, 30 und 60+ Minuten sowie Teilnehmende, die keine Zeit angegeben haben). Köpfe und Stiele der Lollipops sind nach Präferenzrang gefärbt; ein Klick auf einen Rang blendet ihn aus, ein Klick auf einen Lollipop-Stiel oder -Kopf sortiert alle Panels neu, ein Klick auf eine Zeitbeschriftung filtert die Diagramme.</figcaption>
+						<img loading="lazy" decoding="async" src="../images/visqua-trellis.png" alt="Trellis aus Lollipop-Diagrammen zu Präferenzen nach wöchentlicher Zeitinvestition">
+						<figcaption><span class="caption-title">Trellis aus Lollipops</span>Mehrere kleine Diagramme mit demselben Aufbau zeigen die wöchentliche Zeitinvestition: 1, 5, 15, 30 und 60+ Minuten sowie Teilnehmende, die „keine“ gewählt haben. Köpfe und Stiele der Lollipops sind nach Präferenzrang gefärbt. Ein Klick auf einen Rang blendet ihn aus, ein Klick auf einen Lollipop-Stiel oder -Kopf sortiert alle Bereiche neu, und ein Klick auf eine Zeitbeschriftung filtert die Diagramme.</figcaption>
 					</figure>
 				</section>
 			</section>
@@ -157,7 +177,7 @@
 				<h2>Filter und Interaktion</h2>
 				<div class="filter-layout">
 					<figure class="dashboard-figure filter-figure">
-						<img src="../images/visqua-filters.png" alt="Demografischer Filterbereich mit Altersgruppe, Geschlecht, Opferstatus und Beruf">
+						<img loading="lazy" decoding="async" src="../images/visqua-filters.png" alt="Demografischer Filterbereich mit Altersgruppe, Geschlecht, Opferstatus und Beruf">
 						<figcaption><span class="caption-title">Demografischer Filterbereich</span>Altersgruppe, Geschlecht, Opferstatus und Beruf lassen sich mit Auswahlen direkt in den Diagrammen kombinieren.</figcaption>
 					</figure>
 					<p class="detail-description">Der Filterbereich ergänzt den demografischen Kontext: Altersgruppe (DEM2), Geschlecht, Opferstatus (DEM8) und Beruf (DEM6_SE). Die Altersgruppe ist eine Einfachauswahl, die übrigen drei sind Mehrfachauswahlen.</p>
@@ -180,14 +200,14 @@
 					<li><code>broadcast()</code> sendet ein <code>data_changed</code>-CustomEvent.</li>
 					<li>Jedes Diagramm zeichnet sich anhand der gefilterten Zeilen neu, und die aktiven Filter-Chips werden aktualisiert.</li>
 				</ol>
-				<div class="table-wrap">
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollbare Tabelle der Module des Dashboards">
 					<table class="data-table" aria-label="Module des Dashboards">
 						<thead>
 							<tr><th scope="col">Modul</th><th scope="col">Aufgabe</th></tr>
 						</thead>
 						<tbody>
 							<tr><td><code>index.js</code></td><td>Bootstrap der Anwendung, Filter-Modal und Filter-Chips</td></tr>
-							<tr><td><code>DataManager.js</code></td><td>Zentraler Zustand und Filter-Engine</td></tr>
+							<tr><td><code>DataManager.js</code></td><td>Zentraler Zustand und Filterlogik</td></tr>
 							<tr><td><code>Matrix.js</code></td><td>Matrix aus erhaltenen und bevorzugten Kanälen</td></tr>
 							<tr><td><code>Linechart.js</code></td><td>Verschachtelte Wertschätzungsbalken für Q5 × Q1x2</td></tr>
 							<tr><td><code>Upset.js</code></td><td>UpSet-Plot der Kanal-Kombinationen</td></tr>

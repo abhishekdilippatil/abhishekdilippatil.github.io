@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+	<url>
+		<loc>https://abhishekdilippatil.github.io/en/index.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/index.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/de/index.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/index.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/en/spot.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/spot.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/de/spot.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/spot.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/en/vqa.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/vqa.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/de/vqa.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/vqa.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/en/bridge.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/bridge.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/de/bridge.html</loc>
+		<lastmod>2026-12-14</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/bridge.html"/>
+	</url>
+</urlset>

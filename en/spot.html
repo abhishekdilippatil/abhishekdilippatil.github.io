@@ -4,7 +4,27 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Autonomous Navigation System for Boston Dynamics SPOT | Abhishek Patil</title>
+		<meta name="description" content="Read how a Python control stack enables waypoint navigation, live video and manual override for Boston Dynamics' SPOT robot.">
+		<meta name="robots" content="index,follow">
+		<meta name="theme-color" content="#006d60">
+		<link rel="canonical" href="https://abhishekdilippatil.github.io/en/spot.html">
+		<link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/spot.html">
+		<link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/spot.html">
+		<link rel="alternate" hreflang="x-default" href="https://abhishekdilippatil.github.io/en/index.html">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Abhishek Patil | Project Portfolio">
+		<meta property="og:locale" content="en_GB">
+		<meta property="og:title" content="Autonomous Navigation System for Boston Dynamics SPOT | Abhishek Patil">
+		<meta property="og:description" content="Read how a Python control stack enables waypoint navigation, live video and manual override for Boston Dynamics' SPOT robot.">
+		<meta property="og:url" content="https://abhishekdilippatil.github.io/en/spot.html">
+		<meta property="og:image" content="https://abhishekdilippatil.github.io/images/SPOT_architecture.png">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="Autonomous Navigation System for Boston Dynamics SPOT | Abhishek Patil">
+		<meta name="twitter:description" content="Read how a Python control stack enables waypoint navigation, live video and manual override for Boston Dynamics' SPOT robot.">
+		<meta name="twitter:image" content="https://abhishekdilippatil.github.io/images/SPOT_architecture.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="../style.css">
@@ -32,10 +52,10 @@
 
 			<section class="detail-section">
 				<h2>Project overview</h2>
-				<p class="detail-description">The objective was to design a control stack for navigating a construction site with the help of fiducial tags. Each tag is identified distinctly and assigned its own feature, so SPOT can react differently depending on which marker it detects.</p>
+				<p class="detail-description">The objective was to design a control stack for navigating a construction site with the help of fiducial tags. Each tag has a unique ID and an associated action, so SPOT can react differently depending on which marker it detects.</p>
 				<p class="detail-description">Manual navigation is also available for tight spaces where the autonomous system can get stuck because of obstacle-detection parameters or blind spots in the robot's field of view. Manual input always overrides autonomous behaviour. A live camera view lets the operator understand the situation from SPOT's perspective and make informed decisions.</p>
 				<ul class="detail-list">
-					<li><strong>Combined control:</strong> integrate autonomous tag following and manual teleoperation without request conflicts, RPC timeouts or laggy responses, while keeping the interface clear and computation light.</li>
+					<li><strong>Combined control:</strong> integrate autonomous tag following and manual teleoperation without request conflicts, RPC timeouts or delayed responses, while keeping the interface clear and computation light.</li>
 					<li><strong>Main manager class:</strong> control E-Stop, motor power and the secure connection to SPOT, and display essential status such as robot mode, battery level, motor power and connection validity.</li>
 					<li><strong>Fiducial behaviour:</strong> detect all tags in range with SPOT's body cameras, follow the operator-selected marker, and give a master tag the highest priority.</li>
 					<li><strong>Video and override:</strong> stream the available camera feeds with minimal delay and ensure that manual commands always take priority over tag-driven actions.</li>
@@ -56,19 +76,19 @@
 				</figure>
 				<section class="implementation-gallery" aria-label="Implementation modules from the project report">
 					<figure>
-						<img src="../images/run_cmd.png" alt="Functional flow of the run_cmd.py launcher">
+						<img loading="lazy" decoding="async" src="../images/run_cmd.png" alt="Functional flow of the run_cmd.py launcher">
 						<figcaption><span class="caption-title">Launcher — <code>run_cmd.py</code></span>A minimal script that finds its own directory, opens a new terminal and starts the main controller with the required arguments. It keeps startup consistent and makes the log output easy to inspect.</figcaption>
 					</figure>
 					<figure>
-						<img src="../images/spot_control_manager.png" alt="Functional flow of the spot_control_manager.py controller">
+						<img loading="lazy" decoding="async" src="../images/spot_control_manager.png" alt="Functional flow of the spot_control_manager.py controller">
 						<figcaption><span class="caption-title">Main controller — <code>spot_control_manager.py</code></span>Establishes SDK connections, manages time sync, lease, E-Stop and power, and displays the curses interface. Its timed loop reads operator keys, shows robot state and triggers stand/sit, stop, movement, camera view and fiducial following. Shutdown returns the lease and stops auxiliary threads.</figcaption>
 					</figure>
 					<figure>
-						<img src="../images/fiducial_follow.png" alt="Functional flow of the fiducial_follow.py behaviour module">
+						<img loading="lazy" decoding="async" src="../images/fiducial_follow.png" alt="Functional flow of the fiducial_follow.py behaviour module">
 						<figcaption><span class="caption-title">Fiducial behaviour — <code>fiducial_follow.py</code></span>Recognises AprilTag markers with the world-object service, selects the master tag or an operator-selected ID, calculates the goal position and offset heading, and sends SE2 trajectory commands. Speed limiting and obstacle avoidance can be enabled.</figcaption>
 					</figure>
 					<figure>
-						<img src="../images/DisplayImageAsync.png" alt="Functional flow of the asynchronous image streaming class">
+						<img loading="lazy" decoding="async" src="../images/DisplayImageAsync.png" alt="Functional flow of the asynchronous image streaming class">
 						<figcaption><span class="caption-title">Live viewer — <code>DisplayImageAsync</code></span>Streams the selected camera feeds asynchronously to the operator interface. The live view supports situational awareness, helps verify whether a tag is visible and remains available while the robot is moving.</figcaption>
 					</figure>
 				</section>
@@ -76,13 +96,13 @@
 
 			<section class="detail-section">
 				<h2>Python program</h2>
-				<p class="detail-description">The program is stored in the repository at <code>spot-sdk/python/self-programs/fiducial_wasd</code> on branch <code>v0</code>. The tag-to-action mapping is table driven, so behaviours can be added, removed or retuned without changing the control code. Certain IDs trigger special behaviours: the master tag enforces a default follow with a safety approach offset and heading alignment, while other IDs can switch locomotion speed, start an inspect dwell or activate a digital signal.</p>
+				<p class="detail-description">The program is stored in the repository at <code>spot-sdk/python/self-programs/fiducial_wasd</code> on branch <code>v0</code>. The tag-to-action mapping is table driven, so behaviours can be added, removed or retuned without changing the control code. Certain IDs trigger special behaviours. The master tag activates default following with a safe approach distance and heading alignment. Other IDs can change movement speed, pause for inspection, or activate a digital signal.</p>
 				<h3>Operator controls</h3>
 				<p class="detail-description">The terminal interface gives the operator direct access to the most important functions:</p>
 				<ul class="detail-list">
 					<li><strong>TAB</strong> quits the program; <strong>ESC</strong> stops the robot immediately; <strong>SPACE</strong> toggles the E-Stop.</li>
 					<li><strong>p</strong> toggles motor power; <strong>f</strong> stands; <strong>v</strong> sits; <strong>r</strong> self-rights; <strong>b</strong> moves into the battery-change pose.</li>
-					<li><strong>W/A/S/D</strong> strafe in four directions; <strong>Q/E</strong> turn; <strong>i</strong> toggles the camera view.</li>
+					<li><strong>W/A/S/D</strong> move in four directions; <strong>Q/E</strong> turn; <strong>i</strong> toggles the camera view.</li>
 					<li><strong>o</strong> toggles fiducial following; <strong>m/n</strong> cycle through fiducial IDs; <strong>x</strong> toggles following the selected ID; <strong>l</strong> returns or acquires the lease; <strong>T</strong> re-synchronises time.</li>
 				</ul>
 				<p class="detail-description">All tag-driven actions are gated by safety interlocks and timeouts. They can never suppress the manual override, so the operator always has the final say.</p>
