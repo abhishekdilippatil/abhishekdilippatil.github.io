@@ -223,10 +223,11 @@ a {
 }
 
 .project-card {
-	flex: var(--project-flex, none);
+	/* flex: var(--project-flex, none); */
 	position: relative;
 	min-width: 0;
 	max-width: 100%;
+	max-height: 430px;
 	border: 1px solid var(--card-stroke);
 	border-radius: var(--radius);
 	aspect-ratio: var(--project-ratio, 1 / 1);
