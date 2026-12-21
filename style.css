@@ -393,7 +393,6 @@ a {
 	margin-top: 0;
 }
 
-.detail-grid .survey-section,
 .detail-grid .dashboard-section {
 	grid-column: 1 / -1;
 }
