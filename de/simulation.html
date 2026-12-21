@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="de">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>SCC-Stromverbrauch und erneuerbare Versorgung | Abhishek Patil</title>
+		<meta name="description" content="AnyLogic-Modell des SCC-Strombedarfs mit Dach-Photovoltaik, Windkraft, einem LG Chem RESU 10H 400 V Stromspeicher und nächtlichen Serverkapazitäts-Szenarien.">
+		<meta name="robots" content="index,follow">
+		<meta name="theme-color" content="#006d60">
+		<link rel="canonical" href="https://abhishekdilippatil.github.io/de/simulation.html">
+		<link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/simulation.html">
+		<link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/simulation.html">
+		<link rel="alternate" hreflang="x-default" href="https://abhishekdilippatil.github.io/en/index.html">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Abhishek Patil | Project Portfolio">
+		<meta property="og:locale" content="de_DE">
+		<meta property="og:title" content="SCC-Stromverbrauch und erneuerbare Versorgung | Abhishek Patil">
+		<meta property="og:description" content="AnyLogic-Modell des SCC-Strombedarfs mit Dach-Photovoltaik, Windkraft, einem LG Chem RESU 10H 400 V Stromspeicher und nächtlichen Serverkapazitäts-Szenarien.">
+		<meta property="og:url" content="https://abhishekdilippatil.github.io/de/simulation.html">
+		<meta property="og:image" content="https://abhishekdilippatil.github.io/images/simulation-hero.jpg">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="SCC-Stromverbrauch und erneuerbare Versorgung | Abhishek Patil">
+		<meta name="twitter:description" content="AnyLogic-Modell des SCC-Strombedarfs mit Dach-Photovoltaik, Windkraft, einem LG Chem RESU 10H 400 V Stromspeicher und nächtlichen Serverkapazitäts-Szenarien.">
+		<meta name="twitter:image" content="https://abhishekdilippatil.github.io/images/simulation-hero.jpg">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="../style.css">
+	</head>
+	<body>
+		<main class="detail-page">
+			<header class="topbar">
+				<a href="index.html" class="pill">Zurück zu den Projekten</a>
+				<nav class="language-switch" aria-label="Sprachwechsel">
+					<a class="pill language-button" href="../en/simulation.html" lang="en" aria-label="English">
+						<span class="language-flag" aria-hidden="true">🇬🇧</span>
+						<span class="language-code">EN</span>
+					</a>
+					<a class="pill language-button active" href="simulation.html" lang="de" aria-label="Deutsch" aria-current="page">
+						<span class="language-flag" aria-hidden="true">🇩🇪</span>
+						<span class="language-code">DE</span>
+					</a>
+				</nav>
+			</header>
+
+			<section class="detail-hero">
+				<p class="eyebrow">Simulationsmethoden im Ingenieurwesen</p>
+				<h1>SCC-Stromverbrauch und erneuerbare Versorgung</h1>
+				<p class="detail-lede">Ein AnyLogic-Modell des Service Center for Computer Systems and Communication (SCC) der Bauhaus-Universität Weimar, das Serverbedarf, Dach-Photovoltaik, Windkraft, einen LG Chem RESU 10H 400 V Stromspeicher und das Netz miteinander verknüpft.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Einleitung</h2>
+				<p class="detail-description">Dieses Gruppenprojekt entstand im Modul Simulation Methods in Engineering an der Bauhaus-Universität Weimar im Sommersemester 2024. Untersucht wurde, wie der kontinuierliche Strombedarf des SCC durch Photovoltaik- und Windenergie auf dem Dach des Gebäudes teilweise gedeckt werden kann.</p>
+				<p class="detail-description">Das Modell verbindet agentenbasierte, ereignisdiskrete und systemdynamische Ansätze in AnyLogic. Da Energieflüsse in einem Netz ähnlich wie Fluide wirken, nutzte das Team die Fluid Library von AnyLogic, um Erzeugung, Speicherung, Umwandlung und Verbrauch als Flüsse zwischen Komponenten darzustellen.</p>
+				<ul class="fact-grid" aria-label="Projekt auf einen Blick">
+					<li><span class="fact-value">78</span><span class="fact-label">Photovoltaikmodule auf dem Dach</span></li>
+					<li><span class="fact-value">2</span><span class="fact-label">Windturbinen mit je 5 kW</span></li>
+					<li><span class="fact-value">RESU 10H</span><span class="fact-label">LG Chem 400 V Stromspeicher mit 9,8 kWh Kapazität</span></li>
+					<li><span class="fact-value">22,5 kW</span><span class="fact-label">dauerhafter Strombedarf der Server</span></li>
+				</ul>
+				<h3>Projektteam</h3>
+				<p class="detail-description">Kuntal Pawan Dive, Abhishek Dilip Patil, Gopal Dagaji Patil, Swaraj Sudhakar Sonawane und Sai Bhargav Thoomu.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Simulationsdurchlauf</h2>
+				<figure class="dashboard-figure">
+					<video class="simulation-video" controls muted preload="none" poster="../images/simulation-hero.jpg" aria-label="AnyLogic-Simulation des SCC-Strombedarfs und der erneuerbaren Versorgung">
+						<source src="../videos/simulation.mp4" type="video/mp4">
+						<track kind="captions" srclang="de" label="Deutsch" src="../captions/simulation-de.vtt" default>
+						<track kind="captions" srclang="en" label="English" src="../captions/simulation-en.vtt">
+						Ihr Browser unterstützt keine eingebetteten MP4-Videos.
+					</video>
+					<figcaption><span class="caption-title">AnyLogic-Modell in Bewegung</span>Die Aufnahme zeigt die animierte Oberfläche des Modells und das Zusammenspiel der Energiekomponenten im Zeitverlauf. Mit den Player-Steuerungen können Sie anhalten, neu abspielen oder durch die Sequenz navigieren.</figcaption>
+				</figure>
+			</section>
+
+			<section class="detail-section">
+				<h2>Modellaufbau</h2>
+				<p class="image-hint">Klicken Sie auf ein Bild, um es zu vergrößern.</p>
+				<figure class="architecture-diagram">
+					<img src="../images/simulation-model-overview.jpg" alt="AnyLogic-Agentenübersicht des SCC-Energiesystems mit Solar, Wind, Netz, Batterie, Wechselrichter und Servern">
+					<figcaption>
+						<span class="caption-title">Systemübersicht in AnyLogic</span>
+						<p>Solarenergie, Windenergie und das öffentliche Netz fungieren als Quellen. Eine Schalttafel führt sie zusammen, der LG Chem RESU 10H 400 V Lithium-Ionen-Stromspeicher nimmt Überschüsse auf, der Wechselrichter wandelt Energie um und die Server bilden den einzigen durchgängigen Verbraucher.</p>
+						<p>Die Solarerzeugung wurde stündlich aus Einstrahlung, Modulfläche, Neigung, Modulanzahl und einem Umwandlungsgrad von 24,1 % berechnet. Die Windenergie folgt der Kubikbeziehung <code>P = 0,5 × ρ × A × v³</code>. Umwandlungsverluste und Netzinteraktionen wurden mit Ventilen, Teilungen und Tanks der Fluid Library abgebildet.</p>
+					</figcaption>
+				</figure>
+
+				<h3>Drei komplementäre Methoden</h3>
+				<ul class="detail-list">
+					<li><strong>Agentenbasierte Modellierung (ABM):</strong> Solarmodule, Turbinen, Netz, RESU-10H-Stromspeicher, Wechselrichter und Server wurden als interagierende Agenten mit eigenen Parametern modelliert.</li>
+					<li><strong>Ereignisdiskrete Modellierung (DEM/DES):</strong> stündliche Erzeugung, Verbrauch und Schaltvorgänge wurden als Abfolge von Zustandsänderungen dargestellt.</li>
+					<li><strong>System Dynamics (SD):</strong> Rückkopplungen zwischen Erzeugung, Speicherung und Bedarf wurden über längere Zeiträume untersucht.</li>
+				</ul>
+
+				<h3>Komponentenmodelle</h3>
+				<section class="implementation-gallery" aria-label="AnyLogic-Komponentenmodelle">
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-flowchart.jpg" alt="AnyLogic-Flussdiagramm mit Energiequellen, Umwandlung, Speicherung und Serverbedarf">
+						<figcaption><span class="caption-title">Hauptflussdiagramm</span>Die Prozessblöcke verbinden Quelle, Umwandlung, Speicherung und Bedarf zu einem durchgängigen Simulationszyklus.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-solar-panel.jpg" alt="AnyLogic-Solarmodell mit Strahlungseingang und elektrischem Ausgang">
+						<figcaption><span class="caption-title">Solarmodul</span>Die Einstrahlung wird unter Berücksichtigung von Modulgeometrie und Wirkungsgrad in elektrische Energie umgewandelt.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-wind-turbine.jpg" alt="AnyLogic-Windturbinenmodell mit Windgeschwindigkeit als Eingang und Leistungsausgang">
+						<figcaption><span class="caption-title">Windturbine</span>Die Windgeschwindigkeit steuert die Leistungsberechnung; Turbinenfläche und Anzahl gehen als Parameter ein.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-power-grid.jpg" alt="AnyLogic-Netzmodell mit Quell- und Senkenblöcken">
+						<figcaption><span class="caption-title">Stromnetz</span>Das Netz deckt Defizite und nimmt Überschüsse auf, wenn die erneuerbare Erzeugung den Serverbedarf übersteigt.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-switchboard.jpg" alt="AnyLogic-Schalttafelmodell zur Verteilung von Energie zwischen Quellen, Batterie und Servern">
+						<figcaption><span class="caption-title">Schalttafel</span>Die Schalttafel balanciert erneuerbare Quellen, Speicher und Netzversorgung, damit die Serverlast stets gedeckt bleibt.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-battery.jpg" alt="AnyLogic-Modell des LG Chem RESU 10H 400 V Stromspeichers mit Kapazitätsparametern, Einlassventil und Fluidtank">
+						<figcaption><span class="caption-title">RESU-10H-Stromspeicher</span>Der Agent <code>RESU10</code> repräsentiert den LG Chem RESU 10H 400 V Lithium-Ionen-Stromspeicher. Die Auslegungswerte von 9,8 kWh und 5 kW erscheinen in der exportierten Konfiguration mit der internen Skalierung des Modells als <code>batteryCapacity = 9800*10</code> und <code>batteryRate = 5000*10</code>. Der Tank der Fluid Library startet leer; bei 80 % Kapazität wird die Netzquellenrate auf null gesetzt und bei 20 % wieder auf <code>batteryRate</code>. Ein <code>batteryCharge</code>-Diagramm zeigt <code>(amount / capacity) × 100</code>.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-server.jpg" alt="AnyLogic-Servermodell als Darstellung des kontinuierlichen Strombedarfs">
+						<figcaption><span class="caption-title">Server</span>Ein Bedarfsventil repräsentiert den stündlichen Stromverbrauch der durchgängig laufenden Server.</figcaption>
+					</figure>
+				</section>
+
+				<h3>Modelleingaben und -parameter</h3>
+				<p class="detail-description">Zentrale Eingaben und Parameter des AnyLogic-Simulationsmodells.</p>
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollbare Tabelle der exportierten AnyLogic-Modelleinstellungen">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th scope="col">Komponente</th>
+								<th scope="col">Dokumentierte Einstellung</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><td>Eingabesequenz</td><td>8.760 Datensätze aus der Arbeitsmappe <code>NREL_data</code> von 2022, übergeben an <code>create_solarRadiation</code></td></tr>
+							<tr><td>PV-Anlage</td><td>78 Module × 445 W; 37° Neigung; 180° Azimut; 24,1 % Solarwirkungsgrad</td></tr>
+							<tr><td>Wind</td><td>2 Turbinen × 5 kW; ρ = 1,225 kg/m³; überstrichene Fläche = π × 1,6² m²; 30 % Wirkungsgrad; Einschaltgeschwindigkeit 2 m/s</td></tr>
+							<tr><td>Wechselrichter</td><td>96 % Wirkungsgrad</td></tr>
+							<tr><td>RESU10</td><td><code>batteryCapacity = 9800*10</code>; <code>batteryRate = 5000*10</code>; Steuerschwellen bei 80 % und 20 %</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section class="detail-section">
+				<h2>Verifikation und Validierung</h2>
+				<p class="detail-description">Die Simulation nutzte stündliche Solar- und Winddaten aus der NSRDB des National Renewable Energy Laboratory für den Standort Weimar aus dem Jahr 2022. Der exportierte Startcode durchläuft die 8.760 Datenzeilen der Arbeitsmappe und übergibt ihre Werte an <code>create_solarRadiation</code>. Das Team prüfte das Verhalten einzelner Komponenten, bevor es Jahres- und Saisonergebnisse mit Referenzwerten verglich.</p>
+				<p class="detail-description">Die simulierte Jahreserzeugung lag bei etwa <strong>37,1 MWh</strong>, der Referenzwert bei <strong>34,7 MWh</strong>. Der folgende Saisonvergleich ist auf ganze Kilowattstunden gerundet.</p>
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollbare Tabelle zum saisonalen Energievergleich">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th scope="col">Jahreszeit</th>
+								<th scope="col">Simulierte Erzeugung</th>
+								<th scope="col">Referenzerzeugung</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><td>Frühling</td><td>13.436 kWh</td><td>11.706 kWh</td></tr>
+							<tr><td>Sommer</td><td>17.580 kWh</td><td>12.765 kWh</td></tr>
+							<tr><td>Herbst</td><td>5.871 kWh</td><td>7.231 kWh</td></tr>
+							<tr><td>Winter</td><td>1.781 kWh</td><td>3.789 kWh</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="detail-description">Diese Werte dienten dazu zu prüfen, ob das Modell das erwartete Jahres- und Saisonverhalten wiedergibt, nicht dazu, in jeder Jahreszeit eine exakte Übereinstimmung zu behaupten.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Nächtliche Kapazitätsszenarien</h2>
+				<p class="detail-description">Der Jahresbedarf des SCC wurde mit 197.235 kWh und einer dauerhaften Last von 22,5 kW angesetzt. Die Optimierungsstudie untersuchte, 10 %, 15 % oder 20 % der Rechenkapazität zwischen 22:00 und 06:00 Uhr abzuschalten, wobei nachts von geringerer Nachfrage ausgegangen wurde.</p>
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollbare Tabelle zu nächtlichen Kapazitätsszenarien">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th scope="col">Szenario</th>
+								<th scope="col">Reduzierte Kapazität</th>
+								<th scope="col">Einsparung pro Jahr</th>
+								<th scope="col">Jahresverbrauch</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><td>10 %</td><td>2,25 kW</td><td>6.570 kWh</td><td>190.665 kWh</td></tr>
+							<tr><td>15 %</td><td>3,375 kW</td><td>9.855 kWh</td><td>187.380 kWh</td></tr>
+							<tr><td>20 %</td><td>4,5 kW</td><td>13.140 kWh</td><td>184.095 kWh</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="detail-description">Die Studie behandelte diese Werte als Planungsszenarien: Die tatsächliche Machbarkeit hängt von den Rechenlasten und Serviceanforderungen in der Nacht ab. Die Kombination aus Bedarfsreduktion und erneuerbarer Erzeugung wurde als wirkungsvollster Weg für mehr Nachhaltigkeit angesehen.</p>
+			</section>
+
+			<section class="detail-section resources-section">
+				<h2>Projektressourcen</h2>
+				<div class="resource-list">
+					<!-- Replace https://github.com/ with the final project repository URL when it is available. -->
+					<a class="resource-link resource-icon-link github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub-Projektressourcen" title="GitHub-Projektressourcen">
+						<svg class="resource-icon github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3" /></svg>
+						<span>GitHub-Projektressourcen</span>
+					</a>
+				</div>
+				<p class="detail-description">Die ursprünglichen Symbole des AnyLogic-Modells stammen von Flaticon.</p>
+			</section>
+		</main>
+		<footer class="site-footer" data-site-footer></footer>
+		<script src="../js/site-footer.js"></script>
+		<script src="../js/spot-images.js" defer></script>
+		<script src="../js/goatcounter.js" defer></script>
+	</body>
+</html>

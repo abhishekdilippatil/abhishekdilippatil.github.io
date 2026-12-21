@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>SCC Power and Renewable Supply Simulation | Abhishek Patil</title>
+		<meta name="description" content="AnyLogic simulation of SCC power demand with rooftop PV, wind generation, an LG Chem RESU 10H 400 V storage unit and nightly server-capacity scenarios.">
+		<meta name="robots" content="index,follow">
+		<meta name="theme-color" content="#006d60">
+		<link rel="canonical" href="https://abhishekdilippatil.github.io/en/simulation.html">
+		<link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/simulation.html">
+		<link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/simulation.html">
+		<link rel="alternate" hreflang="x-default" href="https://abhishekdilippatil.github.io/en/index.html">
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Abhishek Patil | Project Portfolio">
+		<meta property="og:locale" content="en_GB">
+		<meta property="og:title" content="SCC Power and Renewable Supply Simulation | Abhishek Patil">
+		<meta property="og:description" content="AnyLogic simulation of SCC power demand with rooftop PV, wind generation, an LG Chem RESU 10H 400 V storage unit and nightly server-capacity scenarios.">
+		<meta property="og:url" content="https://abhishekdilippatil.github.io/en/simulation.html">
+		<meta property="og:image" content="https://abhishekdilippatil.github.io/images/simulation-hero.jpg">
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="SCC Power and Renewable Supply Simulation | Abhishek Patil">
+		<meta name="twitter:description" content="AnyLogic simulation of SCC power demand with rooftop PV, wind generation, an LG Chem RESU 10H 400 V storage unit and nightly server-capacity scenarios.">
+		<meta name="twitter:image" content="https://abhishekdilippatil.github.io/images/simulation-hero.jpg">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64" type="image/x-icon">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="../style.css">
+	</head>
+	<body>
+		<main class="detail-page">
+			<header class="topbar">
+				<a href="index.html" class="pill">Back to projects</a>
+				<nav class="language-switch" aria-label="Language switcher">
+					<a class="pill language-button active" href="simulation.html" lang="en" aria-label="English" aria-current="page">
+						<span class="language-flag" aria-hidden="true">🇬🇧</span>
+						<span class="language-code">EN</span>
+					</a>
+					<a class="pill language-button" href="../de/simulation.html" lang="de" aria-label="Deutsch">
+						<span class="language-flag" aria-hidden="true">🇩🇪</span>
+						<span class="language-code">DE</span>
+					</a>
+				</nav>
+			</header>
+
+			<section class="detail-hero">
+				<p class="eyebrow">Simulation Methods in Engineering</p>
+				<h1>SCC Power and Renewable Supply Simulation</h1>
+				<p class="detail-lede">An AnyLogic model of the Service Center for Computer Systems and Communication (SCC) at Bauhaus-Universität Weimar, linking server demand with rooftop photovoltaics, wind power, an LG Chem RESU 10H 400 V storage unit and the grid.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Introduction</h2>
+				<p class="detail-description">This group project was developed for Simulation Methods in Engineering at Bauhaus-Universität Weimar in the summer semester of 2024. The question was how the SCC's continuous electricity demand could be partly supplied by photovoltaic and wind generation on the building's roof.</p>
+				<p class="detail-description">The model combines agent-based, discrete-event and system-dynamics thinking in AnyLogic. Because energy flows behave much like fluids in a network, the team used AnyLogic's Fluid Library to represent generation, storage, conversion and consumption as flows between components.</p>
+				<ul class="fact-grid" aria-label="Project at a glance">
+					<li><span class="fact-value">78</span><span class="fact-label">rooftop photovoltaic modules</span></li>
+					<li><span class="fact-value">2</span><span class="fact-label">wind turbines with 5 kW each</span></li>
+					<li><span class="fact-value">RESU 10H</span><span class="fact-label">9.8 kWh LG Chem 400 V lithium-ion power storage unit</span></li>
+					<li><span class="fact-value">22.5 kW</span><span class="fact-label">continuous server power demand</span></li>
+				</ul>
+				<h3>Project team</h3>
+				<p class="detail-description">Kuntal Pawan Dive, Abhishek Dilip Patil, Gopal Dagaji Patil, Swaraj Sudhakar Sonawane and Sai Bhargav Thoomu.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Simulation walkthrough</h2>
+				<figure class="dashboard-figure">
+					<video class="simulation-video" controls muted preload="none" poster="../images/simulation-hero.jpg" aria-label="AnyLogic simulation of SCC power demand and renewable supply">
+						<source src="../videos/simulation.mp4" type="video/mp4">
+						<track kind="captions" srclang="en" label="English" src="../captions/simulation-en.vtt" default>
+						<track kind="captions" srclang="de" label="Deutsch" src="../captions/simulation-de.vtt">
+						Your browser does not support embedded MP4 video.
+					</video>
+					<figcaption><span class="caption-title">AnyLogic model in motion</span>The recording shows the animated model and how the energy-system components interact over time. Use the player controls to pause, replay or scrub through the sequence.</figcaption>
+				</figure>
+			</section>
+
+			<section class="detail-section">
+				<h2>Model design</h2>
+				<p class="image-hint">Click an image to enlarge it.</p>
+				<figure class="architecture-diagram">
+					<img src="../images/simulation-model-overview.jpg" alt="AnyLogic agent overview of the SCC energy system with solar, wind, grid, battery, inverter and server components">
+					<figcaption>
+						<span class="caption-title">System overview in AnyLogic</span>
+						<p>Solar energy, wind energy and the public grid act as sources. A switchboard combines them, the LG Chem RESU 10H 400 V lithium-ion power storage unit stores surplus energy, the inverter converts power, and the servers form the single continuous consumer.</p>
+						<p>Solar generation was calculated hourly from irradiation, panel area, tilt, panel count and a 24.1% conversion assumption. Wind generation used the cube relationship <code>P = 0.5 × ρ × A × v³</code>. Conversion losses and grid interaction were represented with valves, splits and tanks from the Fluid Library.</p>
+					</figcaption>
+				</figure>
+
+				<h3>Three complementary methods</h3>
+				<ul class="detail-list">
+					<li><strong>Agent-based modelling (ABM):</strong> the solar panels, turbines, grid, RESU 10H storage unit, inverter and servers were modelled as interacting agents with their own parameters.</li>
+					<li><strong>Discrete-event modelling (DEM/DES):</strong> hourly generation, demand and switching events were represented as a sequence of state changes.</li>
+					<li><strong>System dynamics (SD):</strong> feedback between generation, storage and demand was examined over longer periods.</li>
+				</ul>
+
+				<h3>Component models</h3>
+				<section class="implementation-gallery" aria-label="AnyLogic component models">
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-flowchart.jpg" alt="AnyLogic flowchart connecting energy sources, conversion, storage and server demand">
+						<figcaption><span class="caption-title">Main flowchart</span>The process blocks connect source, conversion, storage and demand into one continuous simulation loop.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-solar-panel.jpg" alt="AnyLogic solar panel model with radiation input and electrical output blocks">
+						<figcaption><span class="caption-title">Solar panel</span>Irradiation is converted into electrical energy with panel geometry and efficiency included in the calculation.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-wind-turbine.jpg" alt="AnyLogic wind turbine model with wind-speed input and power-output blocks">
+						<figcaption><span class="caption-title">Wind turbine</span>Wind speed drives the power calculation, with turbine area and the number of turbines applied as parameters.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-power-grid.jpg" alt="AnyLogic power grid model with source and disposal blocks">
+						<figcaption><span class="caption-title">Power grid</span>The grid covers deficits and receives surplus generation when renewable output exceeds server demand.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-switchboard.jpg" alt="AnyLogic switchboard model distributing energy between sources, battery and servers">
+						<figcaption><span class="caption-title">Switchboard</span>The switchboard balances renewable sources, storage and grid supply so the server load stays covered.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-battery.jpg" alt="AnyLogic model of the LG Chem RESU 10H 400 V storage unit with capacity parameters, inlet valve and fluid tank">
+						<figcaption><span class="caption-title">RESU 10H power storage</span>The <code>RESU10</code> agent represents the LG Chem RESU 10H 400 V lithium-ion power storage unit. Its 9.8 kWh and 5 kW design values appear in the exported configuration as <code>batteryCapacity = 9800*10</code> and <code>batteryRate = 5000*10</code> under the model's internal scaling. The Fluid Library tank starts empty; the grid-source rate is set to zero at 80% capacity and restored to <code>batteryRate</code> at 20%. A <code>batteryCharge</code> plot displays <code>(amount / capacity) × 100</code>.</figcaption>
+					</figure>
+					<figure>
+						<img loading="lazy" decoding="async" src="../images/simulation-server.jpg" alt="AnyLogic server model representing continuous electricity demand">
+						<figcaption><span class="caption-title">Servers</span>A demand valve represents the hourly electricity consumption of the continuously running servers.</figcaption>
+					</figure>
+				</section>
+
+				<h3>Model inputs and parameters</h3>
+				<p class="detail-description">Key inputs and parameters used in the AnyLogic simulation model.</p>
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable exported AnyLogic model settings table">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th scope="col">Component</th>
+								<th scope="col">Documented setting</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><td>Input sequence</td><td>8,760 records from the 2022 <code>NREL_data</code> workbook passed to <code>create_solarRadiation</code></td></tr>
+							<tr><td>PV array</td><td>78 panels × 445 W; 37° tilt; 180° azimuth; 24.1% solar efficiency</td></tr>
+							<tr><td>Wind</td><td>2 turbines × 5 kW; ρ = 1.225 kg/m³; swept area = π × 1.6² m²; 30% efficiency; 2 m/s cut-in threshold</td></tr>
+							<tr><td>Inverter</td><td>96% efficiency</td></tr>
+							<tr><td>RESU10</td><td><code>batteryCapacity = 9800*10</code>; <code>batteryRate = 5000*10</code>; 80% and 20% control thresholds</td></tr>
+						</tbody>
+					</table>
+				</div>
+			</section>
+
+			<section class="detail-section">
+				<h2>Verification and validation</h2>
+				<p class="detail-description">The simulation used hourly 2022 solar and wind data from the National Renewable Energy Laboratory's NSRDB for the Weimar location. The exported startup code loops through the workbook's 8,760 data rows and passes their values to <code>create_solarRadiation</code>. The team checked component behaviour separately before comparing annual and seasonal output with reference values.</p>
+				<p class="detail-description">The simulated annual generation was about <strong>37.1 MWh</strong>, compared with a reference value of <strong>34.7 MWh</strong>. The seasonal comparison below is rounded to whole kilowatt-hours.</p>
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable seasonal energy comparison table">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th scope="col">Season</th>
+								<th scope="col">Simulated output</th>
+								<th scope="col">Reference output</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><td>Spring</td><td>13,436 kWh</td><td>11,706 kWh</td></tr>
+							<tr><td>Summer</td><td>17,580 kWh</td><td>12,765 kWh</td></tr>
+							<tr><td>Autumn</td><td>5,871 kWh</td><td>7,231 kWh</td></tr>
+							<tr><td>Winter</td><td>1,781 kWh</td><td>3,789 kWh</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="detail-description">These figures were used to assess whether the model reproduced the expected annual and seasonal behaviour, rather than to claim an exact match in every season.</p>
+			</section>
+
+			<section class="detail-section">
+				<h2>Nightly capacity scenarios</h2>
+				<p class="detail-description">The SCC's annual demand was taken as 197,235 kWh, with a continuous 22.5 kW load. The optimisation study examined switching off 10%, 15% or 20% of computing capacity between 22:00 and 06:00, assuming lower demand at night.</p>
+				<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable nightly capacity scenario table">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th scope="col">Scenario</th>
+								<th scope="col">Reduced capacity</th>
+								<th scope="col">Savings per year</th>
+								<th scope="col">Annual consumption</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr><td>10%</td><td>2.25 kW</td><td>6,570 kWh</td><td>190,665 kWh</td></tr>
+							<tr><td>15%</td><td>3.375 kW</td><td>9,855 kWh</td><td>187,380 kWh</td></tr>
+							<tr><td>20%</td><td>4.5 kW</td><td>13,140 kWh</td><td>184,095 kWh</td></tr>
+						</tbody>
+					</table>
+				</div>
+				<p class="detail-description">The study treated these as planning scenarios: the actual feasibility would depend on computing workloads and service requirements during the night. Combining demand reduction with renewable generation was considered the most effective sustainability path.</p>
+			</section>
+
+			<section class="detail-section resources-section">
+				<h2>Project resources</h2>
+				<div class="resource-list">
+					<!-- Replace https://github.com/ with the final project repository URL when it is available. -->
+					<a class="resource-link resource-icon-link github-link" href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub project resources" title="GitHub project resources">
+						<svg class="resource-icon github-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.09 1.84 1.23 1.84 1.23 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3" /></svg>
+						<span>GitHub project resources</span>
+					</a>
+				</div>
+				<p class="detail-description">The original AnyLogic model uses icons from Flaticon.</p>
+			</section>
+		</main>
+		<footer class="site-footer" data-site-footer></footer>
+		<script src="../js/site-footer.js"></script>
+		<script src="../js/spot-images.js" defer></script>
+		<script src="../js/goatcounter.js" defer></script>
+	</body>
+</html>
