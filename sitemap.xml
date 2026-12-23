@@ -41,6 +41,16 @@
 		<xhtml:link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/bridge.html"/>
 	</url>
 	<url>
+		<loc>https://abhishekdilippatil.github.io/en/simulation.html</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/simulation.html"/>
+	</url>
+	<url>
+		<loc>https://abhishekdilippatil.github.io/de/simulation.html</loc>
+		<lastmod>2026-12-21</lastmod>
+		<xhtml:link rel="alternate" hreflang="en" href="https://abhishekdilippatil.github.io/en/simulation.html"/>
+	</url>
+	<url>
 		<loc>https://abhishekdilippatil.github.io/en/gis.html</loc>
 		<lastmod>2026-12-14</lastmod>
 		<xhtml:link rel="alternate" hreflang="de" href="https://abhishekdilippatil.github.io/de/gis.html"/>
